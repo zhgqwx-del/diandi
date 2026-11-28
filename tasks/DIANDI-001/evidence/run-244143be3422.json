@@ -1,0 +1,45 @@
+{
+  "version": 2,
+  "task_id": "DIANDI-001",
+  "covers": [],
+  "command": [
+    "env",
+    "-u",
+    "RECORD_TEST_DATABASE_URL",
+    "node",
+    "scripts/run-record-check.ts",
+    "contract"
+  ],
+  "cwd": "/Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-001/mem-you-service",
+  "started": "2026-11-26T06:06:27.287359+00:00",
+  "finished": "2026-11-26T06:06:27.531792+00:00",
+  "exit_code": 1,
+  "timed_out": false,
+  "before": {
+    "agent-service": {
+      "available": true,
+      "sha": "f98896a065ba22df077d62a7969444e7ec660b8e",
+      "files_sha256": "186bd57cdf896f3b3f197ca053d3c01b4162e38fa421494b59d4ce5b305c007c"
+    },
+    "mem-you-service": {
+      "available": true,
+      "sha": "496dac7183f15ab4858b1a94db091dafd27868d1",
+      "files_sha256": "339c4377e1eda95acaca75c4e4a8aceea5b2180c092531a8a255422376835327"
+    }
+  },
+  "after": {
+    "agent-service": {
+      "available": true,
+      "sha": "f98896a065ba22df077d62a7969444e7ec660b8e",
+      "files_sha256": "186bd57cdf896f3b3f197ca053d3c01b4162e38fa421494b59d4ce5b305c007c"
+    },
+    "mem-you-service": {
+      "available": true,
+      "sha": "496dac7183f15ab4858b1a94db091dafd27868d1",
+      "files_sha256": "339c4377e1eda95acaca75c4e4a8aceea5b2180c092531a8a255422376835327"
+    }
+  },
+  "spec_digest": "7ea6f061565f3d20541d95f4a8b1cf2c8cb200fc3ad60a3afe3c4de6671734b0",
+  "stable": true,
+  "output": "✖ AC-RECORD-801 HTTP uses the live signed identity and current account mapping (0.820417ms)\n✖ AC-RECORD-802 dual-user HTTP protects operations, raw inputs, receipts and records (0.140791ms)\n✖ AC-RECORD-803 forged scope has zero side effects and exact own replays remain idempotent (0.129875ms)\n✖ AC-RECORD-804 actual RecordService Outbox and Memory enforce independent authorization (0.133458ms)\nℹ tests 4\nℹ suites 0\nℹ pass 0\nℹ fail 4\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 81.887209\n\n✖ failing tests:\n\ntest at apps/record-service/test/contract.test.ts:8:1\n✖ AC-RECORD-801 HTTP uses the live signed identity and current account mapping (0.820417ms)\n  AssertionError [ERR_ASSERTION]: Set RECORD_TEST_DATABASE_URL to the admin connection of a disposable PostgreSQL 17 instance\n      at fixtureTarget (file:///Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-001/mem-you-service/apps/record-service/test/fixture.ts:55:10)\n      at environment (file:///Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-001/mem-you-service/apps/record-service/test/fixture.ts:71:16)\n      at TestContext.<anonymous> (file:///Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-001/mem-you-service/apps/record-service/test/contract.test.ts:9:21)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1402:25)\n      at Test.start (node:internal/test_runner/test:1262:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: true,\n    operator: '==',\n    diff: 'simple'\n  }\n\ntest at apps/record-service/test/contract.test.ts:27:1\n✖ AC-RECORD-802 dual-user HTTP protects operations, raw inputs, receipts and records (0.140791ms)\n  AssertionError [ERR_ASSERTION]: Set RECORD_TEST_DATABASE_URL to the admin connection of a disposable PostgreSQL 17 instance\n      at fixtureTarget (file:///Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-001/mem-you-service/apps/record-service/test/fixture.ts:55:10)\n      at environment (file:///Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-001/mem-you-service/apps/record-service/test/fixture.ts:71:16)\n      at TestContext.<anonymous> (file:///Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-001/mem-you-service/apps/record-service/test/contract.test.ts:28:21)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1402:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)\n      at Test.postRun (node:internal/test_runner/test:1542:19)\n      at Test.run (node:internal/test_runner/test:1467:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: true,\n    operator: '==',\n    diff: 'simple'\n  }\n\ntest at apps/record-service/test/contract.test.ts:61:1\n✖ AC-RECORD-803 forged scope has zero side effects and exact own replays remain idempotent (0.129875ms)\n  AssertionError [ERR_ASSERTION]: Set RECORD_TEST_DATABASE_URL to the admin connection of a disposable PostgreSQL 17 instance\n      at fixtureTarget (file:///Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-001/mem-you-service/apps/record-service/test/fixture.ts:55:10)\n      at environment (file:///Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-001/mem-you-service/apps/record-service/test/fixture.ts:71:16)\n      at TestContext.<anonymous> (file:///Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-001/mem-you-service/apps/record-service/test/contract.test.ts:62:21)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1402:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)\n      at Test.postRun (node:internal/test_runner/test:1542:19)\n      at Test.run (node:internal/test_runner/test:1467:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: true,\n    operator: '==',\n    diff: 'simple'\n  }\n\ntest at apps/record-service/test/contract.test.ts:92:1\n✖ AC-RECORD-804 actual RecordService Outbox and Memory enforce independent authorization (0.133458ms)\n  AssertionError [ERR_ASSERTION]: Set RECORD_TEST_DATABASE_URL to the admin connection of a disposable PostgreSQL 17 instance\n      at fixtureTarget (file:///Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-001/mem-you-service/apps/record-service/test/fixture.ts:55:10)\n      at environment (file:///Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-001/mem-you-service/apps/record-service/test/fixture.ts:71:16)\n      at TestContext.<anonymous> (file:///Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-001/mem-you-service/apps/record-service/test/contract.test.ts:93:21)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1402:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)\n      at Test.postRun (node:internal/test_runner/test:1542:19)\n      at Test.run (node:internal/test_runner/test:1467:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: true,\n    operator: '==',\n    diff: 'simple'\n  }\nAC-RECORD-801 HTTP uses the live signed identity and current account mapping did not pass\nAC-RECORD-802 dual-user HTTP protects operations, raw inputs, receipts and records did not pass\nAC-RECORD-803 forged scope has zero side effects and exact own replays remain idempotent did not pass\nAC-RECORD-804 actual RecordService Outbox and Memory enforce independent authorization did not pass\nAC-RECORD-801 must execute and pass exactly once\nAC-RECORD-802 must execute and pass exactly once\nAC-RECORD-803 must execute and pass exactly once\nAC-RECORD-804 must execute and pass exactly once\n"
+}

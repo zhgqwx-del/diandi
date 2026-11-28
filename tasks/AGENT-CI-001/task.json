@@ -1,0 +1,32 @@
+{
+  "id": "AGENT-CI-001",
+  "title": "修复子 Agent 接管 CI 失败",
+  "goal": "从 agent-service 最新 origin/main 建立独立工作树，复现子 Agent 接管测试出现的 HTTP 409，定位并修复原因。完整主干 CI 通过后回填 DIANDI-001 交付。",
+  "projects": [
+    "agent-service"
+  ],
+  "contract": "在独占 MySQL、Redis 和真实 router/runner 进程上复现 root owner 失联后的接管。保持子执行写入、原租约边界和重放断言，使用 FakeVendor。",
+  "acceptance": [
+    {
+      "id": "AC01",
+      "check": "基线接管定向测试和日志",
+      "expected": "记录 409 的请求阶段、错误语义及可复现的因果证据。"
+    },
+    {
+      "id": "AC02",
+      "check": "修复后定向复验",
+      "expected": "原有子 Agent 接管用例及受影响测试通过，原有拒绝、终态和只执行一次断言有效。"
+    },
+    {
+      "id": "AC03",
+      "check": "完整 CI 强制门禁和主干结果",
+      "expected": "受测 PR 候选和包含修复的实际 main 提交的完整 GitHub Actions CI 通过。"
+    },
+    {
+      "id": "AC04",
+      "check": "交付回填",
+      "expected": "核对 DIANDI-001 验收及主干通过证据，把最终结论写入交付记录。"
+    }
+  ],
+  "owner": "待分配"
+}

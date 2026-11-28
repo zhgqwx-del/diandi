@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "task_id": "DIANDI-001",
+  "covers": [
+    "AC01",
+    "AC03",
+    "AC04",
+    "AC05",
+    "AC09"
+  ],
+  "command": [
+    "node",
+    "--test",
+    "examples/record-assistant/fixtures/record-fixtures.test.ts"
+  ],
+  "cwd": "/Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-001/agent-service",
+  "started": "2026-11-26T06:08:33.131322+00:00",
+  "finished": "2026-11-26T06:08:33.585549+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "before": {
+    "agent-service": {
+      "available": true,
+      "sha": "f98896a065ba22df077d62a7969444e7ec660b8e",
+      "files_sha256": "186bd57cdf896f3b3f197ca053d3c01b4162e38fa421494b59d4ce5b305c007c"
+    },
+    "mem-you-service": {
+      "available": true,
+      "sha": "496dac7183f15ab4858b1a94db091dafd27868d1",
+      "files_sha256": "16c1b770d925dfc71948137023f8893e53062c1f5cfd816ce25ac966fa831724"
+    }
+  },
+  "after": {
+    "agent-service": {
+      "available": true,
+      "sha": "f98896a065ba22df077d62a7969444e7ec660b8e",
+      "files_sha256": "186bd57cdf896f3b3f197ca053d3c01b4162e38fa421494b59d4ce5b305c007c"
+    },
+    "mem-you-service": {
+      "available": true,
+      "sha": "496dac7183f15ab4858b1a94db091dafd27868d1",
+      "files_sha256": "16c1b770d925dfc71948137023f8893e53062c1f5cfd816ce25ac966fa831724"
+    }
+  },
+  "spec_digest": "7ea6f061565f3d20541d95f4a8b1cf2c8cb200fc3ad60a3afe3c4de6671734b0",
+  "stable": true,
+  "output": "✔ AC01 saves one confirmed drink and reads the same receipt after restart (4.947833ms)\n✔ AC03 recovers the exact pending input from a new process without saving a record (59.783875ms)\n✔ AC08 fixture isolates two owners and rejects caller-supplied authority (3.671125ms)\n✔ AC04 concurrent submissions and exact retries share one receipt, record and event (59.855416ms)\n▶ AC09 process exit before commit rolls back all writes; exit after commit leaves all three durable\n  ✔ beforeCommit (57.527625ms)\n  ✔ afterCommit (56.968958ms)\n✔ AC09 process exit before commit rolls back all writes; exit after commit leaves all three durable (114.878666ms)\n▶ AC05 saves offline and redelivers the same event, then waits for application\n  ✔ accept before apply (5.786166ms)\n  ✔ accept response lost (5.325042ms)\n✔ AC05 saves offline and redelivers the same event, then waits for application (11.389083ms)\nℹ tests 10\nℹ suites 0\nℹ pass 10\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 322.160792\n"
+}

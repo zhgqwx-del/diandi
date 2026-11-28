@@ -1,0 +1,62 @@
+{
+  "name": "diandi",
+  "kind": "repository",
+  "summary": "点滴是记录型 Agent。用户可随时发送一条简短、零碎或具体描述的消息，记录身体状态、经期、症状、体重、心情、饮食、性生活、排便、睡眠、用药、营养补剂、白带、体温、财务和本人或家人的日常。点滴按当次需要提供反馈或仅保存；正式记录和后续有依据的回顾属于不同环节。",
+  "projects": [
+    {
+      "name": "agent-service",
+      "source": "https://github.com/zhgqwx-del/agent-service.git",
+      "mode": "clone",
+      "role": "通用 Agent Harness。提供 router/runner、会话与 turn、模型及工具执行、持久结果和 HTTP/SSE。",
+      "owner": "待分配",
+      "ref": "f98896a065ba22df077d62a7969444e7ec660b8e",
+      "commands": {
+        "start": "已登记的原 checkout 用 `pnpm experience:up`；新独立环境见联调手册",
+        "test": "记录助手示例 `pnpm test:record-assistant-reference`；完整门禁见联调手册"
+      },
+      "base_sha": "f98896a065ba22df077d62a7969444e7ec660b8e",
+      "path": "repos/agent-service"
+    },
+    {
+      "name": "mem-you-service",
+      "source": "https://github.com/zhgqwx-del/mem-you-service.git",
+      "mode": "clone",
+      "role": "独立记忆服务（设计阶段）。规划授权来源镜像、带来源和版本的记忆、召回取证及失效生命周期。",
+      "owner": "待分配",
+      "ref": "496dac7183f15ab4858b1a94db091dafd27868d1",
+      "commands": {
+        "start": "独立服务尚无可运行工程或启动命令",
+        "test": "`python3 -B scripts/check_traceability.py`（STDD 脚手架静态检查）；运行合同测试待实现"
+      },
+      "base_sha": "496dac7183f15ab4858b1a94db091dafd27868d1",
+      "path": "repos/mem-you-service"
+    }
+  ],
+  "relationships": [
+    {
+      "from": "agent-service",
+      "to": "mem-you-service",
+      "description": "目标接入由记录应用的可信 MemoryAdapter 调用来源镜像、上下文准备及证据接口。通用 SessionHost 承接证据依赖、模型和工具消费门禁及交付前复核。当前基线尚未实现该接入。"
+    },
+    {
+      "from": "mem-you-service",
+      "to": "agent-service",
+      "description": "目标设计通过 changes/consumer ACK 驱动宿主清理，并通过注册的 History Adapter 处理宿主来源控制；B 切片再增加有界取证。两个实现均待接入。"
+    }
+  ],
+  "context": [
+    "产品后端负责可信身份、正式记录、精确统计与业务回执。产品后端/RecordService 未在本空间登记仓库。",
+    "运行时合同见 [Agent OpenAPI](../../repos/agent-service/packages/protocol/openapi.json)。记忆合同见 [MemoryService V1.2 修订2](../../repos/mem-you-service/docs/spec-v1/README.md)。"
+  ],
+  "operations": {
+    "environment": "Agent Harness 使用 Node.js 24、pnpm 12.5.1、MySQL 8、经验证的 Redis 和独立持久目录。记忆服务仍在设计阶段。",
+    "baseline": "2026-11-24 核对两个原仓的本地 main 及缓存的 origin/main。独立检出锁定对应的本地 HEAD，未向远端刷新。",
+    "fixtures": "本地测试使用合成数据和确定性 fixture。",
+    "startup": "登记环境在其原 checkout 执行 pnpm experience:up。新独立环境完成仓内 schema/metadata、权限和角色配置后，使用 scripts/local-service.sh --external-infra run。双仓联调待记忆服务和 Host 接入实现。",
+    "logs": "新独立 Agent 实例用前台日志和两个角色的 /readyz。已登记实例根据原 checkout 的本机 OWNER 与 .local-run 状态核对。",
+    "release": "沿用各仓 STDD 的 Git、验收和发布流程。联调绑定两仓候选 SHA。",
+    "rollback": "Agent 沿用仓内操作手册和实际实例的 OWNER；Memory 的恢复规则位于现行合同，运行入口待实现。"
+  },
+  "owner": "待分配",
+  "schema_version": 1
+}

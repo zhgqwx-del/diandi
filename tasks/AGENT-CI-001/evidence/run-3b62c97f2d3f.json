@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "task_id": "AGENT-CI-001",
+  "covers": [
+    "AC01"
+  ],
+  "command": [
+    "pnpm",
+    "exec",
+    "vitest",
+    "run",
+    "packages/core/test/host-subagents.test.ts",
+    "-t",
+    "accepts a persisted child approval while its request event is publishing"
+  ],
+  "cwd": "/Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/AGENT-CI-001/agent-service",
+  "started": "2026-11-27T02:26:17.326367+00:00",
+  "finished": "2026-11-27T02:26:21.982623+00:00",
+  "exit_code": 1,
+  "timed_out": false,
+  "before": {
+    "agent-service": {
+      "available": true,
+      "sha": "771c0b8f1ad329e6b98e504bf87f478ec33b6b9e",
+      "files_sha256": "ab0c72c177552299387c3823e7d920f651e6207314a707343fc6265045cdc71d"
+    }
+  },
+  "after": {
+    "agent-service": {
+      "available": true,
+      "sha": "771c0b8f1ad329e6b98e504bf87f478ec33b6b9e",
+      "files_sha256": "ab0c72c177552299387c3823e7d920f651e6207314a707343fc6265045cdc71d"
+    }
+  },
+  "spec_digest": "6d7a9c51be924ea2a2cd0ffe618a11d230da822dea11cdf7030440034cc568c6",
+  "stable": true,
+  "output": "\n RUN  v4.1.11 /Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/AGENT-CI-001/agent-service\n\n ❯ packages/core/test/host-subagents.test.ts (12 tests | 1 failed | 11 skipped) 2081ms\n     × accepts a persisted child approval while its request event is publishing 2080ms\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  packages/core/test/host-subagents.test.ts > Host root-lease real task coordinator > accepts a persisted child approval while its request event is publishing\nAssertionError: promise rejected \"ApiError: approval is owned by another ru… { …(3) }\" instead of resolving\n ❯ packages/core/test/host-subagents.test.ts:194:112\n    192|       const [approval] = await f.store.listApprovals(task.childSession…\n    193|       expect(approval).toBeDefined();\n    194|       await expect(f.host.resolveDelegatedApproval(principal, session.…\n       |                                                                                                                ^\n    195|         .resolves.toMatchObject({ id: approval!.id });\n    196|       expect(f.echoCalls).toHaveLength(0);\n\nCaused by: ApiError: approval is owned by another runner\n ❯ SessionHost.resolveApprovalInternal packages/core/src/session/host.ts:3746:13\n ❯ packages/core/test/host-subagents.test.ts:194:7\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯\nSerialized Error: { code: 'session_lease_conflict', details: {}, retryable: undefined, status: 409, toBody: 'Function<toBody>' }\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n\n Test Files  1 failed (1)\n      Tests  1 failed | 11 skipped (12)\n   Start at  18:26:17\n   Duration  3.89s (transform 1.32s, setup 0ms, import 1.74s, tests 2.08s, environment 0ms)\n\n"
+}

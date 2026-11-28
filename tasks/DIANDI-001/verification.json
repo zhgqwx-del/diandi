@@ -1,0 +1,86 @@
+{
+  "checks": [
+    {
+      "id": "AC01",
+      "status": "passed",
+      "actual": "假 RecordService 重开后读到同一个 committed 回执及 300 mL 条目，条目、回执、Outbox 各一条。真实 router 查询无新会话，turn POST、FakeVendor 请求和可见回复均为零。",
+      "evidence": [
+        "evidence/run-e5b2399fdf1c.json",
+        "evidence/run-f0f78d1cfaf7.json",
+        "evidence/run-6588155c1b2a.json"
+      ]
+    },
+    {
+      "id": "AC02",
+      "status": "passed",
+      "actual": "明确要求和 300/500 的价值判断各一笔。实际 turn POST 前由独立 SQLite 连接查到各自原 committed 回执。每笔一个 turn 和一次 FakeVendor 请求，模型仅收到本次记录和适用计算。精确重放复用原回执和结果，停服后 MySQL 仍有两个 completed/end_turn 及与原 ID 一致的最终 item。进程内重叠触发回归通过。",
+      "evidence": [
+        "evidence/run-e5b2399fdf1c.json",
+        "evidence/run-6588155c1b2a.json"
+      ]
+    },
+    {
+      "id": "AC03",
+      "status": "passed",
+      "actual": "独立写入进程退出后，在同一 SQLite 文件用原客户端操作键查回相同操作 ID、原文“喝了水”和 pending_input，明确缺饮水量。重试复用操作；异原文和同键正式提交均冲突。条目、成功回执、Outbox 均为零，下一笔正式提交仍使用 seq 11。",
+      "evidence": [
+        "evidence/run-f0f78d1cfaf7.json"
+      ]
+    },
+    {
+      "id": "AC04",
+      "status": "passed",
+      "actual": "两个子进程并发使用原键，提交方响应丢失。只读查回与精确重试复用原回执和事件。改量报冲突，新键单独提交。",
+      "evidence": [
+        "evidence/run-f0f78d1cfaf7.json"
+      ]
+    },
+    {
+      "id": "AC05",
+      "status": "passed",
+      "actual": "Memory 拒连期间返回并读回回执。已接收待应用时按原 operation 轮询，丢接收响应后找回同一 operation。接收端与投递端重开后事件仍只应用一次。 Memory HTTP 在独立 PostgreSQL 上复用假 RecordService 的原 Outbox 五次模拟进程退出，重投及同库重启后只留一份来源修订，原产品回执仍可查。",
+      "evidence": [
+        "evidence/run-f0f78d1cfaf7.json",
+        "evidence/run-a2a17fa33da2.json"
+      ]
+    },
+    {
+      "id": "AC06",
+      "status": "passed",
+      "actual": "seq 12 先耐久接收，重启后连续水位仍为 10。缺序时 through_seq=12 返回新鲜度错误且无旧正文。补 seq 11 后按序应用至 12，原事件重放复用操作。异内容或异序号冲突导致流隔离，重启后仍生效。",
+      "evidence": [
+        "evidence/run-a2a17fa33da2.json"
+      ]
+    },
+    {
+      "id": "AC07",
+      "status": "passed",
+      "actual": "FakeVendor 阻塞响应时在 SSE 序号 2 主动断开。重开 SQLite 查原回执和待核 turn，以 Last-Event-ID=2 续接至序号 8 的同一 turn 自然终态。原最终 item 经 HTTP 查回且通过 MySQL 冷读。另验 FakeVendor HTTP 400 和产品夹具发布失败，原回执均可查，无额外 turn 或模型派发。进程内回归补充 max_steps、保留响应丢失和绑定失败。 首次 turn POST 已返回 202 时，测试传输层丢弃正文，调用方未获 turn ID。两个新 Node 进程仅用原操作键发 GET，查回同一保存回执、原 turn 和原最终 item，MySQL 冷读一致。查询不可用、查无、键不匹配、候选歧义或分页不完整时保持待核。整个丢响应场景只有一次 turn POST、一次 FakeVendor 请求及一份条目/回执/Outbox。",
+      "evidence": [
+        "evidence/run-e5b2399fdf1c.json",
+        "evidence/run-6588155c1b2a.json"
+      ]
+    },
+    {
+      "id": "AC08",
+      "status": "passed",
+      "actual": "独立 RecordService 与实际 Memory 在 PostgreSQL 17.12 的独立数据库和运行角色上通过。可信本地发行器为同租户两账号签名，服务端验签并从启用账号映射派生本人权限。越权查待补原文、操作、回执、条目及 Memory 来源等同不存在。伪造产品授权字段、产品令牌直连 Memory、模型声称正式来源和错流 importer 均被拒绝，数据库、Outbox、来源和水位无越权变更。账号停用后旧令牌被拒。正式 Outbox 经授权导入及停服恢复通过。最终产品身份提供方接入后需复验。",
+      "evidence": [
+        "evidence/run-1d73361a7e8a.json"
+      ]
+    },
+    {
+      "id": "AC09",
+      "status": "passed",
+      "actual": "提交前和提交后响应前分别强制终止进程。提交前重开三项均无，下一笔使用 seq 11。提交后重开仍有同一回执及原 Outbox 事件。",
+      "evidence": [
+        "evidence/run-f0f78d1cfaf7.json"
+      ]
+    }
+  ],
+  "human_decision": {
+    "status": "approved",
+    "reviewer": "需求方（本会话授权）",
+    "note": "先前批准两仓通过 PR #1 依次合入。2026-11-27 批准 DIANDI-001 按单次 CI 例外正式结案，功能验收 AC01–AC09 均通过。Agent 主干 CI 45850360279 的两轮结果保留为失败。PR #2 保持开放，由 AGENT-CI-001 独立跟踪，暂停全量 CI 重跑。详见 delivery.md。"
+  }
+}

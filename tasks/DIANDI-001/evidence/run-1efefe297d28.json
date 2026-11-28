@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "task_id": "DIANDI-001",
+  "covers": [
+    "AC01",
+    "AC04",
+    "AC05",
+    "AC09"
+  ],
+  "command": [
+    "node",
+    "--test",
+    "examples/record-assistant/fixtures/record-fixtures.test.ts"
+  ],
+  "cwd": "/Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-001/agent-service",
+  "started": "2026-11-25T06:48:01.019621+00:00",
+  "finished": "2026-11-25T06:48:01.372596+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "before": {
+    "agent-service": {
+      "available": true,
+      "sha": "f98896a065ba22df077d62a7969444e7ec660b8e",
+      "files_sha256": "a2da845926ce68772217c9dfb6ec26e7e835449b3ef7b9205a6dbe4b52d1540e"
+    },
+    "mem-you-service": {
+      "available": true,
+      "sha": "496dac7183f15ab4858b1a94db091dafd27868d1",
+      "files_sha256": "3208097e3005d9316573dbe6cec0bf2898241d0ccfeb328e3930a51976ae7508"
+    }
+  },
+  "after": {
+    "agent-service": {
+      "available": true,
+      "sha": "f98896a065ba22df077d62a7969444e7ec660b8e",
+      "files_sha256": "a2da845926ce68772217c9dfb6ec26e7e835449b3ef7b9205a6dbe4b52d1540e"
+    },
+    "mem-you-service": {
+      "available": true,
+      "sha": "496dac7183f15ab4858b1a94db091dafd27868d1",
+      "files_sha256": "3208097e3005d9316573dbe6cec0bf2898241d0ccfeb328e3930a51976ae7508"
+    }
+  },
+  "spec_digest": "c23e1d0ed56a63b60f69ed23547d6ce0c7c6abdddfe537d6e5c479798d362193",
+  "stable": true,
+  "output": "✔ AC01 saves one confirmed drink and reads the same receipt after restart (4.280083ms)\n✔ AC04 concurrent submissions and exact retries share one receipt, record and event (57.729ms)\n▶ AC09 process exit before commit rolls back all writes; exit after commit leaves all three durable\n  ✔ beforeCommit (52.356959ms)\n  ✔ afterCommit (52.026208ms)\n✔ AC09 process exit before commit rolls back all writes; exit after commit leaves all three durable (104.725ms)\n▶ AC05 saves offline and redelivers the same event, then waits for application\n  ✔ accept before apply (4.581334ms)\n  ✔ accept response lost (4.427625ms)\n✔ AC05 saves offline and redelivers the same event, then waits for application (9.232084ms)\nℹ tests 8\nℹ suites 0\nℹ pass 8\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 239.072333\n"
+}

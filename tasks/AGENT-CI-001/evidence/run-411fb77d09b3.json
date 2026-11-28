@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "task_id": "AGENT-CI-001",
+  "covers": [],
+  "command": [
+    "pnpm",
+    "exec",
+    "vitest",
+    "run",
+    "--reporter=verbose",
+    "test/cluster/takeover.test.ts",
+    "-t",
+    "a new runner tombstones an orphaned active turn after lease takeover"
+  ],
+  "cwd": "/Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/AGENT-CI-001/agent-service",
+  "started": "2026-11-27T11:56:18.678829+00:00",
+  "finished": "2026-11-27T11:56:20.679887+00:00",
+  "exit_code": 1,
+  "timed_out": false,
+  "before": {
+    "agent-service": {
+      "available": true,
+      "sha": "bc6883a721571f755f2915b9e4802a32b4078e6d",
+      "files_sha256": "d4dc071ae81d909d827e363df9670d0b072d2520b74c8235cb13262ae6904371"
+    }
+  },
+  "after": {
+    "agent-service": {
+      "available": true,
+      "sha": "bc6883a721571f755f2915b9e4802a32b4078e6d",
+      "files_sha256": "d4dc071ae81d909d827e363df9670d0b072d2520b74c8235cb13262ae6904371"
+    }
+  },
+  "spec_digest": "6d7a9c51be924ea2a2cd0ffe618a11d230da822dea11cdf7030440034cc568c6",
+  "stable": true,
+  "output": "\n RUN  v4.1.11 /Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/AGENT-CI-001/agent-service\n\nstderr | test/cluster/takeover.test.ts > cluster: ownership, takeover and replay across processes > a new runner tombstones an orphaned active turn after lease takeover\n{\"schema\":\"cluster-mysql-preparation-diagnostic-v1\",\"catchSite\":\"admin-settled-fallback\",\"phase\":\"admin-open\",\"elapsedMs\":4,\"timerFired\":false,\"preparationSignalAborted\":false,\"caseSignalAborted\":false}\n{\"schema\":\"cluster-startup-failure-v1\",\"phase\":\"preparation\",\"elapsedMs\":4}\n\n ↓ test/cluster/takeover.test.ts > cluster: ownership, takeover and replay across processes > routes a session consistently and re-routes on 409 without the client noticing\n ↓ test/cluster/takeover.test.ts > cluster: ownership, takeover and replay across processes > SIGKILL of the lease holder mid-turn: another runner takes over, fence advances, no seq gaps\n ↓ test/cluster/takeover.test.ts > cluster: ownership, takeover and replay across processes > a stale owner cannot write after being fenced out\n ↓ test/cluster/takeover.test.ts > cluster: ownership, takeover and replay across processes > a new runner repairs and archives an orphaned active turn after lease takeover\n × test/cluster/takeover.test.ts > cluster: ownership, takeover and replay across processes > a new runner tombstones an orphaned active turn after lease takeover 5ms\n   → connect ECONNREFUSED 127.0.0.1:3306\n ↓ test/cluster/takeover.test.ts > cluster: ownership, takeover and replay across processes > linearizes archive against an active turn and restores the session without event gaps\n ↓ test/cluster/takeover.test.ts > cluster: ownership, takeover and replay across processes > SIGTERM drains: the in-flight turn completes normally and the lease is released\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  test/cluster/takeover.test.ts > cluster: ownership, takeover and replay across processes > a new runner tombstones an orphaned active turn after lease takeover\nError: connect ECONNREFUSED 127.0.0.1:3306\n ❯ withClusterAdmin test/cluster/harness.ts:183:41\n    181|   let timer = setTimeout(() => { connectExpired = true; destroy(); }, …\n    182|   try {\n    183|     const ownedConnection = await mysql.createConnection({ uri: MYSQL_…\n       |                                         ^\n    184|     connection = ownedConnection;\n    185|     clearTimeout(timer); signal.throwIfAborted();\n ❯ startCluster test/cluster/harness.ts:481:15\n ❯ test/cluster/takeover.test.ts:342:21\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯\nSerialized Error: { errno: -61, code: 'ECONNREFUSED', syscall: 'connect', address: '127.0.0.1', port: 3306, fatal: true }\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n\n Test Files  1 failed (1)\n      Tests  1 failed | 6 skipped (7)\n   Start at  03:56:18\n   Duration  1.71s (transform 1.28s, setup 0ms, import 1.64s, tests 6ms, environment 0ms)\n\n"
+}

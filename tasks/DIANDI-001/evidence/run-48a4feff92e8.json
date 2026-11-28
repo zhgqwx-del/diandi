@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "task_id": "DIANDI-001",
+  "covers": [
+    "AC01",
+    "AC02",
+    "AC07"
+  ],
+  "command": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "packages/providers/test/record-feedback.test.ts"
+  ],
+  "cwd": "/Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-001/agent-service",
+  "started": "2026-11-26T03:14:17.222154+00:00",
+  "finished": "2026-11-26T03:14:19.929588+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "before": {
+    "agent-service": {
+      "available": true,
+      "sha": "f98896a065ba22df077d62a7969444e7ec660b8e",
+      "files_sha256": "e371b07f04fa92ff8a54ccfeb67fc7aa6ef173b349a5dbbb848f61027dd3acec"
+    },
+    "mem-you-service": {
+      "available": true,
+      "sha": "496dac7183f15ab4858b1a94db091dafd27868d1",
+      "files_sha256": "cc819055bbc287a8ce4e0237d5abb81826679f42b9a09f443a540ca8227ba3cb"
+    }
+  },
+  "after": {
+    "agent-service": {
+      "available": true,
+      "sha": "f98896a065ba22df077d62a7969444e7ec660b8e",
+      "files_sha256": "e371b07f04fa92ff8a54ccfeb67fc7aa6ef173b349a5dbbb848f61027dd3acec"
+    },
+    "mem-you-service": {
+      "available": true,
+      "sha": "496dac7183f15ab4858b1a94db091dafd27868d1",
+      "files_sha256": "cc819055bbc287a8ce4e0237d5abb81826679f42b9a09f443a540ca8227ba3cb"
+    }
+  },
+  "spec_digest": "c23e1d0ed56a63b60f69ed23547d6ce0c7c6abdddfe537d6e5c479798d362193",
+  "stable": true,
+  "output": "\n RUN  v4.1.11 /Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-001/agent-service\n\n\n Test Files  1 passed (1)\n      Tests  12 passed (12)\n   Start at  19:14:17\n   Duration  2.45s (transform 1.29s, setup 0ms, import 1.71s, tests 691ms, environment 0ms)\n\n"
+}

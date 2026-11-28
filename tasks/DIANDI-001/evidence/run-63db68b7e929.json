@@ -1,0 +1,45 @@
+{
+  "version": 2,
+  "task_id": "DIANDI-001",
+  "covers": [],
+  "command": [
+    "pnpm",
+    "--offline",
+    "--store-dir",
+    "/private/tmp/diandi-memd1.a8vKsUQ4/pnpm-store",
+    "run",
+    "test:record:unit"
+  ],
+  "cwd": "/Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-001/mem-you-service",
+  "started": "2026-11-26T14:35:43.594301+00:00",
+  "finished": "2026-11-26T14:35:43.960036+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "before": {
+    "agent-service": {
+      "available": true,
+      "sha": "ab53e6b849dadda1c46eb6694d43440cda79b2a4",
+      "files_sha256": "220aa99cbd5775629b9d64f62370963bf1383fd053a2562a6871d59ddef7fa56"
+    },
+    "mem-you-service": {
+      "available": true,
+      "sha": "b2d4308af51bbdff604caf74b70670ffd7594e39",
+      "files_sha256": "16c1b770d925dfc71948137023f8893e53062c1f5cfd816ce25ac966fa831724"
+    }
+  },
+  "after": {
+    "agent-service": {
+      "available": true,
+      "sha": "ab53e6b849dadda1c46eb6694d43440cda79b2a4",
+      "files_sha256": "220aa99cbd5775629b9d64f62370963bf1383fd053a2562a6871d59ddef7fa56"
+    },
+    "mem-you-service": {
+      "available": true,
+      "sha": "b2d4308af51bbdff604caf74b70670ffd7594e39",
+      "files_sha256": "16c1b770d925dfc71948137023f8893e53062c1f5cfd816ce25ac966fa831724"
+    }
+  },
+  "spec_digest": "5ba8afecc84f32b0fccfbeceafad55b48d197f32b25fd196c3c248c87e343479",
+  "stable": true,
+  "output": "$ node scripts/run-record-check.ts unit\n✔ AC-RECORD-801 verifies signed tokens and derives identity from trusted claims only (77.380792ms)\n✔ AC-RECORD-802 authorizes only the mapped tenant, owner, subject and hydration domain (0.170167ms)\n✔ AC-RECORD-803 rejects untrusted fields and accepts only the two agreed input types (10.051875ms)\n✔ AC-RECORD-805 fails the test gate on missing, duplicate or non-passing results (0.572917ms)\nℹ tests 4\nℹ suites 0\nℹ pass 4\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 213.846541\nRecordService unit gate verified 4 required scenarios\n"
+}

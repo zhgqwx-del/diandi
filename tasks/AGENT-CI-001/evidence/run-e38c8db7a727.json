@@ -1,0 +1,34 @@
+{
+  "version": 2,
+  "task_id": "AGENT-CI-001",
+  "covers": [
+    "AC02"
+  ],
+  "command": [
+    "pnpm",
+    "run",
+    "test:subagents-cluster"
+  ],
+  "cwd": "/Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/AGENT-CI-001/agent-service",
+  "started": "2026-11-27T02:28:10.318570+00:00",
+  "finished": "2026-11-27T02:28:28.073470+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "before": {
+    "agent-service": {
+      "available": true,
+      "sha": "771c0b8f1ad329e6b98e504bf87f478ec33b6b9e",
+      "files_sha256": "098565f907d04426096451423fdb7e011933c7477840203a627c42a07e16857c"
+    }
+  },
+  "after": {
+    "agent-service": {
+      "available": true,
+      "sha": "771c0b8f1ad329e6b98e504bf87f478ec33b6b9e",
+      "files_sha256": "098565f907d04426096451423fdb7e011933c7477840203a627c42a07e16857c"
+    }
+  },
+  "spec_digest": "6d7a9c51be924ea2a2cd0ffe618a11d230da822dea11cdf7030440034cc568c6",
+  "stable": true,
+  "output": "$ node scripts/run-required-cluster-suite.mjs test/cluster/subagents-takeover.test.ts\n\n RUN  v4.1.11 /Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/AGENT-CI-001/agent-service\n\nstdout | test/cluster/subagents-takeover.test.ts > cluster: real root-lease child process death and takeover > seals the real held child unknown after root-owner SIGKILL without a child lease, late write or repeated effect\n{\"schema\":\"root-subagent-process-takeover-evidence-v1\",\"directory\":\"/var/folders/g9/7hls8ybd539dg11qh5wj1ph80000gn/T/agent-service-subagent-takeover-uy9mlc\",\"cleanupComplete\":true}\n{\"schema\":\"root-subagent-survivor-completion-observation-v1\",\"observation\":{\"status\":\"completed\",\"stopReason\":\"end_turn\",\"errorCode\":\"none\",\"vendorRequests\":3,\"peerCalls\":1}}\n\n ✓ test/cluster/subagents-takeover.test.ts > cluster: real root-lease child process death and takeover > seals the real held child unknown after root-owner SIGKILL without a child lease, late write or repeated effect 15634ms\n\n Test Files  1 passed (1)\n      Tests  1 passed (1)\n   Start at  18:28:10\n   Duration  17.44s (transform 1.36s, setup 0ms, import 1.74s, tests 15.63s, environment 0ms)\n\nJSON report written to /Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/AGENT-CI-001/agent-service/.local-run/cluster-subagents-takeover.test.ts.json\nrequired cluster proof: test/cluster/subagents-takeover.test.ts executed 1 passing tests\n"
+}

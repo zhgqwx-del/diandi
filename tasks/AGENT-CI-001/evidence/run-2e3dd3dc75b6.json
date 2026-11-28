@@ -1,0 +1,34 @@
+{
+  "version": 2,
+  "task_id": "AGENT-CI-001",
+  "covers": [],
+  "command": [
+    "pnpm",
+    "exec",
+    "vitest",
+    "run",
+    "packages/core/test/erasure-worker.mysql.test.ts"
+  ],
+  "cwd": "/Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/AGENT-CI-001/agent-service",
+  "started": "2026-11-27T06:29:53.449577+00:00",
+  "finished": "2026-11-27T06:30:04.306905+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "before": {
+    "agent-service": {
+      "available": true,
+      "sha": "f0ec9df59a4adc09c6b9f2c874583ad62513cbcf",
+      "files_sha256": "5988ac0c7db575aced43ff7192e9929235e187b06a23605158fdc34090a2d48f"
+    }
+  },
+  "after": {
+    "agent-service": {
+      "available": true,
+      "sha": "f0ec9df59a4adc09c6b9f2c874583ad62513cbcf",
+      "files_sha256": "5988ac0c7db575aced43ff7192e9929235e187b06a23605158fdc34090a2d48f"
+    }
+  },
+  "spec_digest": "6d7a9c51be924ea2a2cd0ffe618a11d230da822dea11cdf7030440034cc568c6",
+  "stable": true,
+  "output": "\n RUN  v4.1.11 /Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/AGENT-CI-001/agent-service\n\n\n Test Files  1 passed (1)\n      Tests  7 passed (7)\n   Start at  22:29:53\n   Duration  10.58s (transform 1.43s, setup 0ms, import 1.90s, tests 8.61s, environment 0ms)\n\n"
+}

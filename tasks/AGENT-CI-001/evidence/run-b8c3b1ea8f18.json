@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "task_id": "AGENT-CI-001",
+  "covers": [],
+  "command": [
+    "pnpm",
+    "exec",
+    "vitest",
+    "run",
+    "--reporter=verbose",
+    "packages/store/test/tenant-telemetry-lifecycle.mysql.test.ts",
+    "-t",
+    "serializes concurrent tenant admissions without losing active telemetry coverage"
+  ],
+  "cwd": "/Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/AGENT-CI-001/agent-service",
+  "started": "2026-11-27T10:10:58.239432+00:00",
+  "finished": "2026-11-27T10:11:08.597840+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "before": {
+    "agent-service": {
+      "available": true,
+      "sha": "df153c1a27b665e75b4529199fb8ff92c0d9803f",
+      "files_sha256": "f19c98db69758816eadbac8706f621c02830cf6d2d7a7bbf022e7fed95ec39f8"
+    }
+  },
+  "after": {
+    "agent-service": {
+      "available": true,
+      "sha": "df153c1a27b665e75b4529199fb8ff92c0d9803f",
+      "files_sha256": "f19c98db69758816eadbac8706f621c02830cf6d2d7a7bbf022e7fed95ec39f8"
+    }
+  },
+  "spec_digest": "6d7a9c51be924ea2a2cd0ffe618a11d230da822dea11cdf7030440034cc568c6",
+  "stable": true,
+  "output": "\n RUN  v4.1.11 /Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/AGENT-CI-001/agent-service\n\n ↓ packages/store/test/tenant-telemetry-lifecycle.mysql.test.ts > MysqlSessionStore tenant telemetry lifecycle > is dormant without the stable key\n ↓ packages/store/test/tenant-telemetry-lifecycle.mysql.test.ts > MysqlSessionStore tenant telemetry lifecycle > activates with exact replay\n ↓ packages/store/test/tenant-telemetry-lifecycle.mysql.test.ts > MysqlSessionStore tenant telemetry lifecycle > keeps inactive T1 subject-free and atomically closes it during activation\n ↓ packages/store/test/tenant-telemetry-lifecycle.mysql.test.ts > MysqlSessionStore tenant telemetry lifecycle > rolls back active T1 when subject publication fails\n ↓ packages/store/test/tenant-telemetry-lifecycle.mysql.test.ts > MysqlSessionStore tenant telemetry lifecycle > publishes no partial state on serialization or SQL rollback failure\n ↓ packages/store/test/tenant-telemetry-lifecycle.mysql.test.ts > MysqlSessionStore tenant telemetry lifecycle > serializes concurrent activation to one coherent winner\n ↓ packages/store/test/tenant-telemetry-lifecycle.mysql.test.ts > MysqlSessionStore tenant telemetry lifecycle > serializes activation against the first writer without leaving a coverage gap\nstderr | packages/store/test/tenant-telemetry-lifecycle.mysql.test.ts > MysqlSessionStore tenant telemetry lifecycle > serializes concurrent tenant admissions without losing active telemetry coverage\n{\"schema\":\"mysql-runtime-fixture-retained-v1\",\"applicationDatabase\":\"agent_service_test_capture_6fb85e5cd833c356e26c8107\",\"metadataSchema\":\"agent_service_test_runtime_meta_f9f8a4210fc8d1eb\",\"accounts\":[\"mrt_d_f9f8a4210fc8d1eb\",\"mrt_r_f9f8a4210fc8d1eb\"],\"status\":\"retained_or_unknown\"}\n\n ✓ packages/store/test/tenant-telemetry-lifecycle.mysql.test.ts > MysqlSessionStore tenant telemetry lifecycle > serializes concurrent tenant admissions without losing active telemetry coverage 8485ms\n ↓ packages/store/test/tenant-telemetry-lifecycle.mysql.test.ts > MysqlSessionStore tenant telemetry lifecycle > keeps active telemetry coverage isolated from tenant collation aliases\n ↓ packages/store/test/tenant-telemetry-lifecycle.mysql.test.ts > MysqlSessionStore tenant telemetry lifecycle > binds immutable artifacts to exact session ownership without cross-tenant disclosure\n ↓ packages/store/test/tenant-telemetry-lifecycle.mysql.test.ts > MysqlSessionStore tenant telemetry lifecycle > never heals an existing lifecycle row that is missing atomic coverage\n ↓ packages/store/test/tenant-telemetry-lifecycle.mysql.test.ts > MysqlSessionStore tenant telemetry lifecycle > fails closed on a missing active T1 subject during reads and startup\n ↓ packages/store/test/tenant-telemetry-lifecycle.mysql.test.ts > MysqlSessionStore tenant telemetry lifecycle > fails startup and artifact writes when active receipt provenance is lost\n\n Test Files  1 passed (1)\n      Tests  1 passed | 12 skipped (13)\n   Start at  02:10:58\n   Duration  10.10s (transform 1.25s, setup 0ms, import 1.55s, tests 8.49s, environment 0ms)\n\n"
+}

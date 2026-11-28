@@ -1,0 +1,10 @@
+{
+  "initialized_version": null,
+  "current_version": "v0.2.2",
+  "upgrades": [
+    {
+      "from": null,
+      "to": "v0.2.2"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "agent-service": {
+    "path": "work/AGENT-CI-001/agent-service",
+    "source": "https://github.com/zhgqwx-del/agent-service.git",
+    "branch": "codex/agent-ci-001",
+    "base_ref": "origin/main",
+    "base_sha": "771c0b8f1ad329e6b98e504bf87f478ec33b6b9e",
+    "base_path": "repos/agent-service"
+  }
+}

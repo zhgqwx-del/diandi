@@ -1,0 +1,34 @@
+{
+  "version": 2,
+  "task_id": "AGENT-CI-001",
+  "covers": [
+    "AC02"
+  ],
+  "command": [
+    "pnpm",
+    "run",
+    "test:subagents-mysql"
+  ],
+  "cwd": "/Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/AGENT-CI-001/agent-service",
+  "started": "2026-11-27T02:28:28.183751+00:00",
+  "finished": "2026-11-27T02:28:58.455453+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "before": {
+    "agent-service": {
+      "available": true,
+      "sha": "771c0b8f1ad329e6b98e504bf87f478ec33b6b9e",
+      "files_sha256": "098565f907d04426096451423fdb7e011933c7477840203a627c42a07e16857c"
+    }
+  },
+  "after": {
+    "agent-service": {
+      "available": true,
+      "sha": "771c0b8f1ad329e6b98e504bf87f478ec33b6b9e",
+      "files_sha256": "098565f907d04426096451423fdb7e011933c7477840203a627c42a07e16857c"
+    }
+  },
+  "spec_digest": "6d7a9c51be924ea2a2cd0ffe618a11d230da822dea11cdf7030440034cc568c6",
+  "stable": true,
+  "output": "$ node scripts/run-required-integration-suite.mjs packages/store/test/subagents.mysql.test.ts && node scripts/run-required-integration-suite.mjs apps/agent-runner/test/subagents-vertical.mysql.test.ts\n\n RUN  v4.1.11 /Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/AGENT-CI-001/agent-service\n\n ✓ packages/store/test/subagents.mysql.test.ts > subagent actual MySQL single-root transactions > ordinary commits establish their usage read view only after the prior writer releases its real session lock 114ms\n ✓ packages/store/test/subagents.mysql.test.ts > subagent actual MySQL single-root transactions > commits real child seq1, initial turn and parent activity visible from an independent client 171ms\n ✓ packages/store/test/subagents.mysql.test.ts > subagent actual MySQL single-root transactions > serializes two clients root/child provider admission without an independent child lease 163ms\n ✓ packages/store/test/subagents.mysql.test.ts > subagent actual MySQL single-root transactions > rolls back prior child INSERT/event/turn and domain counters after a real late SQL failure 225ms\n ✓ packages/store/test/subagents.mysql.test.ts > subagent actual MySQL single-root transactions > replays the same backfilled request across clients without creating another child 176ms\n ✓ packages/store/test/subagents.mysql.test.ts > subagent actual MySQL single-root transactions > native old writers cannot bypass controlled child fence or started-call admission 155ms\n ✓ packages/store/test/subagents.mysql.test.ts > subagent actual MySQL single-root transactions > settles one real child usage/billing fact and cold-verifies the family projection 866ms\n ✓ packages/store/test/subagents.mysql.test.ts > subagent actual MySQL single-root transactions > root fence takeover preserves unknown reservations and repairs actual terminal child state 264ms\n ✓ packages/store/test/subagents.mysql.test.ts > subagent actual MySQL single-root transactions > does not reveal membership to another actual owner or accept cloned authority 135ms\n ✓ packages/store/test/subagents.mysql.test.ts > subagent actual MySQL single-root transactions > ordinary, missing and foreign membership reads do not invoke a lifecycle writer or create subject rows 223ms\n ✓ packages/store/test/subagents.mysql.test.ts > subagent actual MySQL single-root transactions > a real user erasure hides managed and ordinary lookup without changing durable state or creation and budget gates 180ms\n ✓ packages/store/test/subagents.mysql.test.ts > subagent actual MySQL single-root transactions > propagates real SQL, integrity and merely named lifecycle errors from exact managed lookup 158ms\n\n Test Files  1 passed (1)\n      Tests  12 passed (12)\n   Start at  18:28:28\n   Duration  15.95s (transform 1.29s, setup 0ms, import 1.60s, tests 14.29s, environment 0ms)\n\nJSON report written to /Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/AGENT-CI-001/agent-service/.local-run/subagents.mysql.test.ts.json\nrequired integration proof: packages/store/test/subagents.mysql.test.ts executed 12 passing tests\n\n RUN  v4.1.11 /Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/AGENT-CI-001/agent-service\n\n ✓ apps/agent-runner/test/subagents-vertical.mysql.test.ts > root-bound subagents source-App/Pi with a fresh native MySQL database > preserves the actual parent/child histories and unique billing facts across a verify-only cold store 11671ms\n\n Test Files  1 passed (1)\n      Tests  1 passed (1)\n   Start at  18:28:44\n   Duration  13.81s (transform 1.55s, setup 0ms, import 2.07s, tests 11.67s, environment 0ms)\n\nJSON report written to /Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/AGENT-CI-001/agent-service/.local-run/apps__agent-runner__test__subagents-vertical.mysql.test.ts.json\nrequired integration proof: apps/agent-runner/test/subagents-vertical.mysql.test.ts executed 1 passing tests\n"
+}

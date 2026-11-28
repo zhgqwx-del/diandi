@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "task_id": "DIANDI-001",
+  "covers": [
+    "AC05",
+    "AC06"
+  ],
+  "command": [
+    "pnpm",
+    "--offline",
+    "--store-dir",
+    "/private/tmp/diandi-memd1.a8vKsUQ4/pnpm-store",
+    "run",
+    "test:contract"
+  ],
+  "cwd": "/Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-001/mem-you-service",
+  "started": "2026-11-25T12:44:25.688323+00:00",
+  "finished": "2026-11-25T12:44:28.624602+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "before": {
+    "agent-service": {
+      "available": true,
+      "sha": "f98896a065ba22df077d62a7969444e7ec660b8e",
+      "files_sha256": "a2da845926ce68772217c9dfb6ec26e7e835449b3ef7b9205a6dbe4b52d1540e"
+    },
+    "mem-you-service": {
+      "available": true,
+      "sha": "496dac7183f15ab4858b1a94db091dafd27868d1",
+      "files_sha256": "cc819055bbc287a8ce4e0237d5abb81826679f42b9a09f443a540ca8227ba3cb"
+    }
+  },
+  "after": {
+    "agent-service": {
+      "available": true,
+      "sha": "f98896a065ba22df077d62a7969444e7ec660b8e",
+      "files_sha256": "a2da845926ce68772217c9dfb6ec26e7e835449b3ef7b9205a6dbe4b52d1540e"
+    },
+    "mem-you-service": {
+      "available": true,
+      "sha": "496dac7183f15ab4858b1a94db091dafd27868d1",
+      "files_sha256": "cc819055bbc287a8ce4e0237d5abb81826679f42b9a09f443a540ca8227ba3cb"
+    }
+  },
+  "spec_digest": "c23e1d0ed56a63b60f69ed23547d6ce0c7c6abdddfe537d6e5c479798d362193",
+  "stable": true,
+  "output": "$ node --test test/contract/*.test.ts\n✔ AC-MEM-001 authenticates writes and keeps operations and evidence scoped (149.551958ms)\n✔ AC-MEM-002 persists sync idempotency, immutable revisions and one winning CAS (126.043916ms)\n✔ AC-MEM-003 accepts an out-of-order Outbox event and applies only the contiguous prefix (295.660709ms)\n▶ AC-MEM-004 rejects unsatisfied reads and persists event conflict quarantine\n  ✔ changed content (334.837875ms)\n  ✔ changed sequence (330.274625ms)\n✔ AC-MEM-004 rejects unsatisfied reads and persists event conflict quarantine (665.509ms)\n▶ AC-MEM-005 recovers the original receipt across actual process exits\n  ✔ beforeSyncCommit (208.901875ms)\n  ✔ afterSyncCommit (210.720583ms)\n  ✔ afterReceiveCommit (236.446875ms)\n  ✔ beforeApplyCommit (234.606042ms)\n  ✔ afterApplyCommit (214.343416ms)\n✔ AC-MEM-005 recovers the original receipt across actual process exits (1105.595834ms)\n▶ AC-MEM-006 verifies exact input references in either arrival order\n  ✔ input first (144.475666ms)\n  ✔ external first (145.125334ms)\n✔ AC-MEM-006 verifies exact input references in either arrival order (289.877625ms)\n✔ AC-MEM-007 validates the HTTP envelope, bytes, shape, schema and enabled routes (113.759875ms)\nℹ tests 16\nℹ suites 0\nℹ pass 16\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 2816.996042\n"
+}

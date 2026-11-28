@@ -1,0 +1,38 @@
+{
+  "checks": [
+    {
+      "id": "AC01",
+      "status": "passed",
+      "actual": "发布屏障复现原审批竞态。旧实现 HTTP 409，重新平衡分片后的候选上同一确定性场景通过。失败证据见交付记录。",
+      "evidence": [
+        "evidence/run-1cda5692af5d.json"
+      ]
+    },
+    {
+      "id": "AC02",
+      "status": "passed",
+      "actual": "新候选的分片证明、Host 接管和夹具单元 127 项通过。隔离 MySQL 8.0.26 上遥测 12 项及用户擦除七项通过。此前真实进程接管等证据见交付记录。",
+      "evidence": [
+        "evidence/run-1cda5692af5d.json",
+        "evidence/run-2113509155d7.json"
+      ]
+    },
+    {
+      "id": "AC03",
+      "status": "pending",
+      "actual": "已定向及远端验证 a03 和擦除清理通过，两轮三片实际文件均精确匹配分配。PR 完整 CI 45991974507 两轮在其他必跑用例失败。PR #2 保持开放，当前暂停全量重跑，最终候选和真实主干通过待验。",
+      "evidence": []
+    },
+    {
+      "id": "AC04",
+      "status": "pending",
+      "actual": "DIANDI-001 九条功能验收证据有效，需求方已批准按 CI 例外正式结案。主干通过证据及后续补记由本任务独立跟踪。",
+      "evidence": []
+    }
+  ],
+  "human_decision": {
+    "status": "pending",
+    "reviewer": "",
+    "note": ""
+  }
+}

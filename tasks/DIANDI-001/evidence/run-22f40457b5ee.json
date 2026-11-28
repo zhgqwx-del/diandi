@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "task_id": "DIANDI-001",
+  "covers": [
+    "AC01",
+    "AC04",
+    "AC09",
+    "AC05"
+  ],
+  "command": [
+    "node",
+    "--test",
+    "examples/record-assistant/fixtures/record-fixtures.test.ts"
+  ],
+  "cwd": "/Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-001/agent-service",
+  "started": "2026-11-25T04:34:47.578270+00:00",
+  "finished": "2026-11-25T04:34:47.744220+00:00",
+  "exit_code": 1,
+  "timed_out": false,
+  "before": {
+    "agent-service": {
+      "available": true,
+      "sha": "f98896a065ba22df077d62a7969444e7ec660b8e",
+      "files_sha256": "af29f7ac8ebee85709165854e9fd91fc3e12c45456435bfe7d5c5f3fa10408c5"
+    },
+    "mem-you-service": {
+      "available": true,
+      "sha": "496dac7183f15ab4858b1a94db091dafd27868d1",
+      "files_sha256": "3208097e3005d9316573dbe6cec0bf2898241d0ccfeb328e3930a51976ae7508"
+    }
+  },
+  "after": {
+    "agent-service": {
+      "available": true,
+      "sha": "f98896a065ba22df077d62a7969444e7ec660b8e",
+      "files_sha256": "af29f7ac8ebee85709165854e9fd91fc3e12c45456435bfe7d5c5f3fa10408c5"
+    },
+    "mem-you-service": {
+      "available": true,
+      "sha": "496dac7183f15ab4858b1a94db091dafd27868d1",
+      "files_sha256": "3208097e3005d9316573dbe6cec0bf2898241d0ccfeb328e3930a51976ae7508"
+    }
+  },
+  "spec_digest": "c23e1d0ed56a63b60f69ed23547d6ce0c7c6abdddfe537d6e5c479798d362193",
+  "stable": true,
+  "output": "node:internal/modules/esm/resolve:272\n    throw new ERR_MODULE_NOT_FOUND(\n          ^\n\nError [ERR_MODULE_NOT_FOUND]: Cannot find module '/Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-001/agent-service/examples/record-assistant/fixtures/record-fixtures.ts' imported from /Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-001/agent-service/examples/record-assistant/fixtures/record-fixtures.test.ts\n    at finalizeResolution (node:internal/modules/esm/resolve:272:11)\n    at moduleResolve (node:internal/modules/esm/resolve:879:10)\n    at defaultResolve (node:internal/modules/esm/resolve:1006:11)\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)\n    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)\n    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)\n    at #resolve (node:internal/modules/esm/loader:687:17)\n    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)\n    at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33)\n    at ModuleJob.link (node:internal/modules/esm/module_job:381:17) {\n  code: 'ERR_MODULE_NOT_FOUND',\n  url: 'file:///Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-001/agent-service/examples/record-assistant/fixtures/record-fixtures.ts'\n}\n\nNode.js v24.21.0\n✖ examples/record-assistant/fixtures/record-fixtures.test.ts (52.33975ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 56.106291\n\n✖ failing tests:\n\ntest at examples/record-assistant/fixtures/record-fixtures.test.ts:1:1\n✖ examples/record-assistant/fixtures/record-fixtures.test.ts (52.33975ms)\n  'test failed'\n"
+}

@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "task_id": "DIANDI-001",
+  "covers": [
+    "AC08"
+  ],
+  "command": [
+    "pnpm",
+    "--offline",
+    "--store-dir",
+    "/private/tmp/diandi-memd1.a8vKsUQ4/pnpm-store",
+    "run",
+    "test:record:contract"
+  ],
+  "cwd": "/Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-001/mem-you-service",
+  "started": "2026-11-26T06:08:38.364583+00:00",
+  "finished": "2026-11-26T06:08:41.173910+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "before": {
+    "agent-service": {
+      "available": true,
+      "sha": "f98896a065ba22df077d62a7969444e7ec660b8e",
+      "files_sha256": "186bd57cdf896f3b3f197ca053d3c01b4162e38fa421494b59d4ce5b305c007c"
+    },
+    "mem-you-service": {
+      "available": true,
+      "sha": "496dac7183f15ab4858b1a94db091dafd27868d1",
+      "files_sha256": "16c1b770d925dfc71948137023f8893e53062c1f5cfd816ce25ac966fa831724"
+    }
+  },
+  "after": {
+    "agent-service": {
+      "available": true,
+      "sha": "f98896a065ba22df077d62a7969444e7ec660b8e",
+      "files_sha256": "186bd57cdf896f3b3f197ca053d3c01b4162e38fa421494b59d4ce5b305c007c"
+    },
+    "mem-you-service": {
+      "available": true,
+      "sha": "496dac7183f15ab4858b1a94db091dafd27868d1",
+      "files_sha256": "16c1b770d925dfc71948137023f8893e53062c1f5cfd816ce25ac966fa831724"
+    }
+  },
+  "spec_digest": "7ea6f061565f3d20541d95f4a8b1cf2c8cb200fc3ad60a3afe3c4de6671734b0",
+  "stable": true,
+  "output": "$ node scripts/run-record-check.ts contract\n✔ AC-RECORD-801 HTTP uses the live signed identity and current account mapping (436.591209ms)\n✔ AC-RECORD-802 dual-user HTTP protects operations, raw inputs, receipts and records (565.80125ms)\n✔ AC-RECORD-803 forged scope has zero side effects and exact own replays remain idempotent (489.379959ms)\n✔ AC-RECORD-804 actual RecordService Outbox and Memory enforce independent authorization (1100.322209ms)\nℹ tests 4\nℹ suites 0\nℹ pass 4\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 2661.705166\nRecordService contract gate verified 4 required scenarios\n"
+}

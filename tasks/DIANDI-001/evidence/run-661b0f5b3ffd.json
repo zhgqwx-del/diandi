@@ -1,0 +1,43 @@
+{
+  "version": 2,
+  "task_id": "DIANDI-001",
+  "covers": [],
+  "command": [
+    "node",
+    "--test",
+    "--test-name-pattern=AC03|AC08",
+    "examples/record-assistant/fixtures/record-fixtures.test.ts"
+  ],
+  "cwd": "/Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-001/agent-service",
+  "started": "2026-11-26T03:11:26.223835+00:00",
+  "finished": "2026-11-26T03:11:26.466845+00:00",
+  "exit_code": 1,
+  "timed_out": false,
+  "before": {
+    "agent-service": {
+      "available": true,
+      "sha": "f98896a065ba22df077d62a7969444e7ec660b8e",
+      "files_sha256": "0f79493dbac9ce13d4891697a0dc158c15df292ca0167cf85ffa2530903f77a3"
+    },
+    "mem-you-service": {
+      "available": true,
+      "sha": "496dac7183f15ab4858b1a94db091dafd27868d1",
+      "files_sha256": "cc819055bbc287a8ce4e0237d5abb81826679f42b9a09f443a540ca8227ba3cb"
+    }
+  },
+  "after": {
+    "agent-service": {
+      "available": true,
+      "sha": "f98896a065ba22df077d62a7969444e7ec660b8e",
+      "files_sha256": "0f79493dbac9ce13d4891697a0dc158c15df292ca0167cf85ffa2530903f77a3"
+    },
+    "mem-you-service": {
+      "available": true,
+      "sha": "496dac7183f15ab4858b1a94db091dafd27868d1",
+      "files_sha256": "cc819055bbc287a8ce4e0237d5abb81826679f42b9a09f443a540ca8227ba3cb"
+    }
+  },
+  "spec_digest": "c23e1d0ed56a63b60f69ed23547d6ce0c7c6abdddfe537d6e5c479798d362193",
+  "stable": true,
+  "output": "✖ AC03 recovers the exact pending input from a new process without saving a record (54.032708ms)\n✖ AC08 fixture isolates two owners and rejects caller-supplied authority (1.940417ms)\nℹ tests 2\nℹ suites 0\nℹ pass 0\nℹ fail 2\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 120.210583\n\n✖ failing tests:\n\ntest at examples/record-assistant/fixtures/record-fixtures.test.ts:135:1\n✖ AC03 recovers the exact pending input from a new process without saving a record (54.032708ms)\n  AssertionError [ERR_ASSERTION]: file:///Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-001/agent-service/[eval1]:5\n      process.stdout.write(JSON.stringify(records.forOwner(owner).retainIncompleteDrink(incomplete)));\n                                                  ^\n  \n  TypeError: records.forOwner is not a function\n      at file:///Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-001/agent-service/[eval1]:5:49\n  \n  Node.js v24.21.0\n  \n  \n  1 !== 0\n  \n      at TestContext.<anonymous> (file:///Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-001/agent-service/examples/record-assistant/fixtures/record-fixtures.test.ts:147:10)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1402:25)\n      at Test.start (node:internal/test_runner/test:1262:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: 1,\n    expected: 0,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at examples/record-assistant/fixtures/record-fixtures.test.ts:178:1\n✖ AC08 fixture isolates two owners and rejects caller-supplied authority (1.940417ms)\n  TypeError: writer.forOwner is not a function\n      at TestContext.<anonymous> (file:///Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-001/agent-service/examples/record-assistant/fixtures/record-fixtures.test.ts:181:24)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1402:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)\n      at Test.postRun (node:internal/test_runner/test:1542:19)\n      at Test.run (node:internal/test_runner/test:1467:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n"
+}

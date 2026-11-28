@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "task_id": "AGENT-CI-001",
+  "covers": [],
+  "command": [
+    "pnpm",
+    "exec",
+    "vitest",
+    "run",
+    "--reporter=verbose",
+    "apps/agent-runner/test/restore-ledger-reconcile-native-stop.test.ts"
+  ],
+  "cwd": "/Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/AGENT-CI-001/agent-service",
+  "started": "2026-11-27T14:00:14.143392+00:00",
+  "finished": "2026-11-27T14:00:15.546439+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "before": {
+    "agent-service": {
+      "available": true,
+      "sha": "bc6883a721571f755f2915b9e4802a32b4078e6d",
+      "files_sha256": "d4dc071ae81d909d827e363df9670d0b072d2520b74c8235cb13262ae6904371"
+    }
+  },
+  "after": {
+    "agent-service": {
+      "available": true,
+      "sha": "bc6883a721571f755f2915b9e4802a32b4078e6d",
+      "files_sha256": "d4dc071ae81d909d827e363df9670d0b072d2520b74c8235cb13262ae6904371"
+    }
+  },
+  "spec_digest": "6d7a9c51be924ea2a2cd0ffe618a11d230da822dea11cdf7030440034cc568c6",
+  "stable": true,
+  "output": "\n RUN  v4.1.11 /Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/AGENT-CI-001/agent-service\n\n ✓ apps/agent-runner/test/restore-ledger-reconcile-native-stop.test.ts > restore reconciliation native signal candidate > joins a real pending MySQL handshake after SIGTERM 741ms\n ✓ apps/agent-runner/test/restore-ledger-reconcile-native-stop.test.ts > restore reconciliation native signal candidate > joins a real pending MySQL handshake after SIGINT 333ms\n\n Test Files  1 passed (1)\n      Tests  2 passed (2)\n   Start at  06:00:14\n   Duration  1.16s (transform 11ms, setup 0ms, import 17ms, tests 1.07s, environment 0ms)\n\n"
+}

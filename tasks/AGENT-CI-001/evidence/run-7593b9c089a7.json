@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "task_id": "AGENT-CI-001",
+  "covers": [],
+  "command": [
+    "pnpm",
+    "exec",
+    "vitest",
+    "run",
+    "--reporter=verbose",
+    "packages/store/test/session-authority.mysql.test.ts",
+    "packages/store/test/tenant-telemetry-capture-checkpoint.mysql.test.ts",
+    "-t",
+    "confirms the exact original command from a second pool|rolls back header and every leaf together"
+  ],
+  "cwd": "/Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/AGENT-CI-001/agent-service",
+  "started": "2026-11-27T08:38:13.581499+00:00",
+  "finished": "2026-11-27T08:38:33.829146+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "before": {
+    "agent-service": {
+      "available": true,
+      "sha": "df153c1a27b665e75b4529199fb8ff92c0d9803f",
+      "files_sha256": "f19c98db69758816eadbac8706f621c02830cf6d2d7a7bbf022e7fed95ec39f8"
+    }
+  },
+  "after": {
+    "agent-service": {
+      "available": true,
+      "sha": "df153c1a27b665e75b4529199fb8ff92c0d9803f",
+      "files_sha256": "f19c98db69758816eadbac8706f621c02830cf6d2d7a7bbf022e7fed95ec39f8"
+    }
+  },
+  "spec_digest": "6d7a9c51be924ea2a2cd0ffe618a11d230da822dea11cdf7030440034cc568c6",
+  "stable": true,
+  "output": "\n RUN  v4.1.11 /Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/AGENT-CI-001/agent-service\n\n ↓ packages/store/test/session-authority.mysql.test.ts > single MySQL live session authority native substrate > serializes two independent runtime owners and rejects equal numeric tokens without a genuine admission\n ✓ packages/store/test/session-authority.mysql.test.ts > single MySQL live session authority native substrate > confirms the exact original command from a second pool without extending expiry or changing durable rows 8174ms\n ↓ packages/store/test/session-authority.mysql.test.ts > single MySQL live session authority native substrate > uses natural DB-time expiry and fences late renew release and writes from the old boot of the same runner\n ↓ packages/store/test/session-authority.mysql.test.ts > single MySQL live session authority native substrate > keeps same-runner new boots busy and never revives a released command or refreshes a stale predecessor\n ↓ packages/store/test/session-authority.mysql.test.ts > single MySQL live session authority native substrate > keeps the MySQL tuple authoritative when only fresh owned Redis lease and counter keys are deleted\n ↓ packages/store/test/session-authority.mysql.test.ts > single MySQL live session authority native substrate > returns no proof after a real successful COMMIT response is lost and confirms only the original command\n ↓ packages/store/test/session-authority.mysql.test.ts > single MySQL live session authority native substrate > destroys and never releases a real uncommitted transaction after rollback rejects without sending ROLLBACK\n ↓ packages/store/test/session-authority.mysql.test.ts > single MySQL live session authority native substrate > resets a prior connection timestamp override on its next actual guarded checkout\n ↓ packages/store/test/session-authority.mysql.test.ts > single MySQL live session authority native substrate > rejects a changed genuinely admitted body without mutation and permits a fresh unchanged body\n ↓ packages/store/test/session-authority.mysql.test.ts > single MySQL live session authority native substrate > takes fresh DB time only after a real canonical-row lock wait before setting expiry\n ↓ packages/store/test/session-authority.mysql.test.ts > single MySQL live session authority native substrate > takes fresh DB time after a real subagent-family row lock wait before setting takeover expiry\n ↓ packages/store/test/session-authority.mysql.test.ts > single MySQL live session authority native substrate > rolls back real family mutations when the late acquisition clock read receives a native server failure\nstderr | packages/store/test/tenant-telemetry-capture-checkpoint.mysql.test.ts > 0055 capture checkpoint: real isolated MySQL physical projection > rolls back header and every leaf together when the final leaf insert fails\n{\"schema\":\"mysql-runtime-fixture-retained-v1\",\"applicationDatabase\":\"agent_service_test_capture_476b725931a8bceae7c68c20\",\"metadataSchema\":\"agent_service_test_runtime_meta_9dc2c02b928e5b43\",\"accounts\":[\"mrt_d_9dc2c02b928e5b43\",\"mrt_r_9dc2c02b928e5b43\"],\"status\":\"retained_or_unknown\"}\n\n ↓ packages/store/test/tenant-telemetry-capture-checkpoint.mysql.test.ts > 0055 capture checkpoint: real isolated MySQL physical projection > returns null only for a real inactive control with no 0055 footprint\n ↓ packages/store/test/tenant-telemetry-capture-checkpoint.mysql.test.ts > 0055 capture checkpoint: real isolated MySQL physical projection > binds only real open stores to the actual server/database identity across independent pools\n ↓ packages/store/test/tenant-telemetry-capture-checkpoint.mysql.test.ts > 0055 capture checkpoint: real isolated MySQL physical projection > atomically seals all 49 families from a real queued v2 source; exact replay and historical read survive later source change\n ↓ packages/store/test/tenant-telemetry-capture-checkpoint.mysql.test.ts > 0055 capture checkpoint: real isolated MySQL physical projection > serializes two independent MySQL pools on the same existing anchor into create plus exact replay\n ↓ packages/store/test/tenant-telemetry-capture-checkpoint.mysql.test.ts > 0055 capture checkpoint: real isolated MySQL physical projection > includes an actual reserved source without treating its in-process adapter result as external proof\n ↓ packages/store/test/tenant-telemetry-capture-checkpoint.mysql.test.ts > 0055 capture checkpoint: real isolated MySQL physical projection > rejects a real legacy NULL-identity usage row whose session has a different tenant\n ↓ packages/store/test/tenant-telemetry-capture-checkpoint.mysql.test.ts > 0055 capture checkpoint: real isolated MySQL physical projection > rejects a modern usage owner mutation despite unchanged independent billing\n ↓ packages/store/test/tenant-telemetry-capture-checkpoint.mysql.test.ts > 0055 capture checkpoint: real isolated MySQL physical projection > preserves a missing legacy turn as unknown but rejects an actual foreign-session turn before sealing\n ↓ packages/store/test/tenant-telemetry-capture-checkpoint.mysql.test.ts > 0055 capture checkpoint: real isolated MySQL physical projection > requires the exact selected checkpoint before reservation and atomically binds its 0031/0030 sidecar\n ↓ packages/store/test/tenant-telemetry-capture-checkpoint.mysql.test.ts > 0055 capture checkpoint: real isolated MySQL physical projection > rolls back the old 0031 binding/reservation and 0030 run if the final 0055 sidecar insert fails\n ↓ packages/store/test/tenant-telemetry-capture-checkpoint.mysql.test.ts > 0055 capture checkpoint: real isolated MySQL physical projection > rejects a deleted sidecar on cold startup even after the exact immutable guard is restored\n ✓ packages/store/test/tenant-telemetry-capture-checkpoint.mysql.test.ts > 0055 capture checkpoint: real isolated MySQL physical projection > rolls back header and every leaf together when the final leaf insert fails 9782ms\n\n Test Files  2 passed (2)\n      Tests  2 passed | 22 skipped (24)\n   Start at  00:38:13\n   Duration  19.96s (transform 1.27s, setup 0ms, import 1.88s, tests 17.96s, environment 0ms)\n\n"
+}

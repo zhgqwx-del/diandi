@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "task_id": "AGENT-CI-001",
+  "covers": [],
+  "command": [
+    "pnpm",
+    "exec",
+    "vitest",
+    "run",
+    "--reporter=verbose",
+    "packages/store/test/tenant-telemetry-capture-epoch-cutover.mysql.test.ts",
+    "-t",
+    "rejects a checkpoint when the actual captured usage diverges from its independently retained billing fact"
+  ],
+  "cwd": "/Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/AGENT-CI-001/agent-service",
+  "started": "2026-11-27T12:37:50.864349+00:00",
+  "finished": "2026-11-27T12:38:01.559023+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "before": {
+    "agent-service": {
+      "available": true,
+      "sha": "bc6883a721571f755f2915b9e4802a32b4078e6d",
+      "files_sha256": "d4dc071ae81d909d827e363df9670d0b072d2520b74c8235cb13262ae6904371"
+    }
+  },
+  "after": {
+    "agent-service": {
+      "available": true,
+      "sha": "bc6883a721571f755f2915b9e4802a32b4078e6d",
+      "files_sha256": "d4dc071ae81d909d827e363df9670d0b072d2520b74c8235cb13262ae6904371"
+    }
+  },
+  "spec_digest": "6d7a9c51be924ea2a2cd0ffe618a11d230da822dea11cdf7030440034cc568c6",
+  "stable": true,
+  "output": "\n RUN  v4.1.11 /Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/AGENT-CI-001/agent-service\n\n ↓ packages/store/test/tenant-telemetry-capture-epoch-cutover.mysql.test.ts > 0057 capture epoch cutover and immutable recovery: isolated real MySQL > keeps genuine pre-lifecycle history unknown while sealing a later fully verified v2 membership for the same tenant\nstderr | packages/store/test/tenant-telemetry-capture-epoch-cutover.mysql.test.ts > 0057 capture epoch cutover and immutable recovery: isolated real MySQL > rejects a checkpoint when the actual captured usage diverges from its independently retained billing fact\n{\"schema\":\"mysql-runtime-fixture-retained-v1\",\"applicationDatabase\":\"agent_service_test_capture_epochs_b22fd06f126805704ce56f09\",\"metadataSchema\":\"agent_service_test_runtime_meta_423f75de70592230\",\"accounts\":[\"mrt_d_423f75de70592230\",\"mrt_r_423f75de70592230\"],\"status\":\"retained_or_unknown\"}\n\n ✓ packages/store/test/tenant-telemetry-capture-epoch-cutover.mysql.test.ts > 0057 capture epoch cutover and immutable recovery: isolated real MySQL > rejects a checkpoint when the actual captured usage diverges from its independently retained billing fact 8782ms\n ↓ packages/store/test/tenant-telemetry-capture-epoch-cutover.mysql.test.ts > 0057 capture epoch cutover and immutable recovery: isolated real MySQL > rejects an old-epoch raw claim without a permit, then atomically recovers the exact queued source and admits a new-epoch capture on ordinary cold start\n ↓ packages/store/test/tenant-telemetry-capture-epoch-cutover.mysql.test.ts > 0057 capture epoch cutover and immutable recovery: isolated real MySQL > recovers the exact pre-create reservation without issuing another reservation\n ↓ packages/store/test/tenant-telemetry-capture-epoch-cutover.mysql.test.ts > 0057 capture epoch cutover and immutable recovery: isolated real MySQL > keeps operator-only history readable without granting an ordinary runtime capture gate\n ↓ packages/store/test/tenant-telemetry-capture-epoch-cutover.mysql.test.ts > 0057 capture epoch cutover and immutable recovery: isolated real MySQL > serializes two real RR recovery claims to one durable permit and one claim\n ↓ packages/store/test/tenant-telemetry-capture-epoch-cutover.mysql.test.ts > 0057 capture epoch cutover and immutable recovery: isolated real MySQL > rolls a reached permit INSERT and job CAS back when the final DB lease expires\n ↓ packages/store/test/tenant-telemetry-capture-epoch-cutover.mysql.test.ts > 0057 capture epoch cutover and immutable recovery: isolated real MySQL > rejects a re-signed written ACK and job completion token that differs from the durable latest permit\n\n Test Files  1 passed (1)\n      Tests  1 passed | 7 skipped (8)\n   Start at  04:37:51\n   Duration  10.42s (transform 1.25s, setup 0ms, import 1.57s, tests 8.78s, environment 0ms)\n\n"
+}

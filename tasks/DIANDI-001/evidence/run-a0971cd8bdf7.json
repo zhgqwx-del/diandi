@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "task_id": "DIANDI-001",
+  "covers": [
+    "AC01",
+    "AC02",
+    "AC07"
+  ],
+  "command": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "packages/providers/test/record-feedback.test.ts"
+  ],
+  "cwd": "/Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-001/agent-service",
+  "started": "2026-11-25T06:31:30.877464+00:00",
+  "finished": "2026-11-25T06:31:33.565141+00:00",
+  "exit_code": 1,
+  "timed_out": false,
+  "before": {
+    "agent-service": {
+      "available": true,
+      "sha": "f98896a065ba22df077d62a7969444e7ec660b8e",
+      "files_sha256": "1f98dac2a0e0bb70747324746c9823ab6792045ff29c0e4262746148924c1bc3"
+    },
+    "mem-you-service": {
+      "available": true,
+      "sha": "496dac7183f15ab4858b1a94db091dafd27868d1",
+      "files_sha256": "3208097e3005d9316573dbe6cec0bf2898241d0ccfeb328e3930a51976ae7508"
+    }
+  },
+  "after": {
+    "agent-service": {
+      "available": true,
+      "sha": "f98896a065ba22df077d62a7969444e7ec660b8e",
+      "files_sha256": "1f98dac2a0e0bb70747324746c9823ab6792045ff29c0e4262746148924c1bc3"
+    },
+    "mem-you-service": {
+      "available": true,
+      "sha": "496dac7183f15ab4858b1a94db091dafd27868d1",
+      "files_sha256": "3208097e3005d9316573dbe6cec0bf2898241d0ccfeb328e3930a51976ae7508"
+    }
+  },
+  "spec_digest": "c23e1d0ed56a63b60f69ed23547d6ce0c7c6abdddfe537d6e5c479798d362193",
+  "stable": true,
+  "output": "\n RUN  v4.1.11 /Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-001/agent-service\n\n ❯ packages/providers/test/record-feedback.test.ts (0 test)\n\n⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  packages/providers/test/record-feedback.test.ts [ packages/providers/test/record-feedback.test.ts ]\nError: Cannot find module '../../../examples/record-assistant/fixtures/feedback.js' imported from /Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-001/agent-service/packages/providers/test/record-feedback.test.ts\n ❯ packages/providers/test/record-feedback.test.ts:12:1\n     10| import { LocalAesGcmCipher, ProviderService } from \"../src/index.js\";\n     11| import { FakeRecordService, type ConfirmedDrink } from \"../../../examp…\n     12| import { RecordFeedback, createHostFeedbackRuntime } from \"../../../ex…\n       | ^\n     13|\n     14| const owner = { tenantId: \"diandi-feedback-fixture\", ownerId: \"fixture…\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n\n Test Files  1 failed (1)\n      Tests  no tests\n   Start at  22:31:31\n   Duration  1.75s (transform 1.26s, setup 0ms, import 0ms, tests 0ms, environment 0ms)\n\n"
+}

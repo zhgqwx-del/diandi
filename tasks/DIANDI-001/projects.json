@@ -1,0 +1,18 @@
+{
+  "agent-service": {
+    "path": "work/DIANDI-001/agent-service",
+    "source": "https://github.com/zhgqwx-del/agent-service.git",
+    "branch": "mono/DIANDI-001",
+    "base_ref": "f98896a065ba22df077d62a7969444e7ec660b8e",
+    "base_sha": "f98896a065ba22df077d62a7969444e7ec660b8e",
+    "base_path": "repos/agent-service"
+  },
+  "mem-you-service": {
+    "path": "work/DIANDI-001/mem-you-service",
+    "source": "https://github.com/zhgqwx-del/mem-you-service.git",
+    "branch": "mono/DIANDI-001",
+    "base_ref": "496dac7183f15ab4858b1a94db091dafd27868d1",
+    "base_sha": "496dac7183f15ab4858b1a94db091dafd27868d1",
+    "base_path": "repos/mem-you-service"
+  }
+}

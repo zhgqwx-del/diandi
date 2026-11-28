@@ -1,0 +1,40 @@
+{
+  "version": 2,
+  "task_id": "AGENT-CI-001",
+  "covers": [],
+  "command": [
+    "pnpm",
+    "exec",
+    "vitest",
+    "run",
+    "--config",
+    "packages/store/test/migrations/vitest.config.ts",
+    "--reporter=verbose",
+    "packages/store/test/migrations/0026-to-0027.migration.ts",
+    "packages/store/test/migrations/0062-to-0063.migration.ts",
+    "-t",
+    "fails closed on conflicting legacy manifests|converges after the first DDL auto-commit|preserves all pre0063 nonempty|0063 marker loss refuses migration"
+  ],
+  "cwd": "/Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/AGENT-CI-001/agent-service",
+  "started": "2026-11-27T13:19:29.209279+00:00",
+  "finished": "2026-11-27T13:19:46.581373+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "before": {
+    "agent-service": {
+      "available": true,
+      "sha": "bc6883a721571f755f2915b9e4802a32b4078e6d",
+      "files_sha256": "d4dc071ae81d909d827e363df9670d0b072d2520b74c8235cb13262ae6904371"
+    }
+  },
+  "after": {
+    "agent-service": {
+      "available": true,
+      "sha": "bc6883a721571f755f2915b9e4802a32b4078e6d",
+      "files_sha256": "d4dc071ae81d909d827e363df9670d0b072d2520b74c8235cb13262ae6904371"
+    }
+  },
+  "spec_digest": "6d7a9c51be924ea2a2cd0ffe618a11d230da822dea11cdf7030440034cc568c6",
+  "stable": true,
+  "output": "\n RUN  v4.1.11 /Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/AGENT-CI-001/agent-service\n\n ↓ packages/store/test/migrations/0026-to-0027.migration.ts > 0026 -> 0027 Blob storage control migration > preserves 0026 Blob/export state, activates safely, and survives marker-loss replay\n ✓ packages/store/test/migrations/0026-to-0027.migration.ts > 0026 -> 0027 Blob storage control migration > fails closed on conflicting legacy manifests, pins, and dead-letter delete work 4031ms\n ✓ packages/store/test/migrations/0026-to-0027.migration.ts > 0026 -> 0027 Blob storage control migration > converges after the first DDL auto-commit boundary without a migration marker 1421ms\n ↓ packages/store/test/migrations/0026-to-0027.migration.ts > 0026 -> 0027 Blob storage control migration > rejects a weaker same-name control table without recording the migration marker\n ✓ packages/store/test/migrations/0062-to-0063.migration.ts > 0062 nonempty MCP and skill registry to 0063 tenant webhook upgrade on isolated MySQL > preserves all pre0063 nonempty MCP and skill rows and initializes only empty tenant webhook tables 4854ms\n ↓ packages/store/test/migrations/0062-to-0063.migration.ts > 0062 nonempty MCP and skill registry to 0063 tenant webhook upgrade on isolated MySQL > missing actual tenant webhook guard rejects cold verify while every old physical row remains unchanged\n ✓ packages/store/test/migrations/0062-to-0063.migration.ts > 0062 nonempty MCP and skill registry to 0063 tenant webhook upgrade on isolated MySQL > 0063 marker loss refuses migration and never replays additive DDL 4952ms\n ↓ packages/store/test/migrations/0062-to-0063.migration.ts > 0062 nonempty MCP and skill registry to 0063 tenant webhook upgrade on isolated MySQL > a real partial CREATE prefix fails closed without implicit repair or a marker\n\n Test Files  2 passed (2)\n      Tests  4 passed | 4 skipped (8)\n   Start at  05:19:29\n   Duration  17.10s (transform 1.21s, setup 0ms, import 1.66s, tests 15.31s, environment 0ms)\n\n"
+}
