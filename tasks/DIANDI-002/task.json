@@ -1,0 +1,43 @@
+{
+  "id": "DIANDI-002",
+  "title": "饮水记录的真实三服务联调",
+  "goal": "从合成本人「本人喝了 300 mL 水」的已确认输入出发，用一条可重复运行的跨仓集成测试证明真实 RecordService 的正式保存回执可以驱动按需反馈，并可核对同一次提交对应的 Outbox 事件在真实 Memory HTTP 服务中的应用结果。",
+  "owner": "待分配",
+  "projects": [
+    "agent-service",
+    "mem-you-service"
+  ],
+  "contract": "正式记录、committed 回执与 Outbox 由 mem-you-service/apps/record-service 同事务持久化。可信产品编排按用户已确认的反馈意图分流，默认仅保存，明确请求反馈时须先取得正式回执，再派发真实 Agent router/runner。精确重试沿用同一业务操作、回执和已有反馈执行；反馈或 Memory 故障期间仍可查回原正式记录与回执。Outbox 以稳定事件身份异步导入 Memory，accepted 保持待应用，只有确认对应事件 applied 后才标记同步完成。反馈只使用本次正式记录和回执。首个交付物使用合成账号、隔离数据库、回环 FakeVendor 和三个真实服务。Chat H5 入口安排在本测试通过之后，D2 历史记忆召回单独跟踪。",
+  "acceptance": [
+    {
+      "id": "AC01",
+      "check": "在隔离环境，用合成本人身份提交已确认的「本人喝了 300 mL 水」，反馈意图为仅保存。随后用原客户端操作键和服务端 operation ID 查回回执，再按 record ID 查回正式记录。观察 Agent 会话、turn 请求和 FakeVendor 计数。",
+      "expected": "取得并查回同一 committed 回执及同一条正式记录，operation、action、record ID 与版本相同，饮水量、单位和时间与夹具一致。正式记录、回执和 Outbox 事件各新增一条。该操作创建的反馈会话、turn 与主模型和摘要模型调用计数均为零。"
+    },
+    {
+      "id": "AC02",
+      "check": "合成本人以同一固定饮水样例明确请求反馈。见证首次 turn POST 前已取得可独立查回的正式回执。完成反馈后用原键和相同负载精确重试。再用独立操作注入 FakeVendor 失败，按原身份查询并精确重试。",
+      "expected": "成功分支沿原回执进入同一个真实 Agent turn，达到 completed/end_turn 并可读回对应持久最终 item。每笔精确重试复用原回执与反馈状态或结果，重复请求不新增正式记录、Outbox、反馈 turn 或模型调用。失败分支可识别反馈失败，原 committed 回执及同一版本的正式记录仍可查询。成功分支的原记录也用于 AC03 的 Outbox 核对。"
+    },
+    {
+      "id": "AC03",
+      "check": "AC02 成功分支提交时关闭 Memory HTTP，保持真实 RecordService、Outbox 和 Agent 可用。保存和回读完成后，以同一个 Memory 库及入口恢复 HTTP，暂缓应用 worker 观察 accepted，再恢复应用并查询对应的 Memory operation。",
+      "expected": "Memory 离线期间已取得并查回原正式回执及记录。恢复后 Outbox 发送原 event ID、stream ID、sequence 和负载摘要，源引用匹配同一 record ID 与版本。真实 Memory HTTP 返回 accepted 时保留同一 Memory operation ID 且 applied_at 为空；查到该 operation 为 applied 后 Outbox 才填记 applied_at。全程该提交只对应一笔正式记录、一份回执、一条业务事件和一次逻辑应用。"
+    },
+    {
+      "id": "AC04",
+      "check": "在启用点滴记录的本地 Chat H5 用合成账号输入 300 mL，保持默认仅保存，提交后刷新页面并打开原记录。",
+      "expected": "H5 从 committed 回执显示已保存，刷新只读回同一条记录与回执。Agent 和 FakeVendor 均无新增执行，浏览器无产品或模型凭据。"
+    },
+    {
+      "id": "AC05",
+      "check": "在 H5 明确选中保存后反馈。用成功和不可重试模型错误各跑一笔，刷新后再查状态。",
+      "expected": "正式回执先于反馈。页面可恢复原反馈或显示反馈失败，两个分支都保留已保存状态。每笔只派发一个原 turn。"
+    },
+    {
+      "id": "AC06",
+      "check": "模拟点滴记录 POST 已接收但客户端未拿到响应。在结果未明时刷新，随后查回或主动用原请求精确重试。",
+      "expected": "刷新仅 GET，只有可信回执才能变成已保存。手动精确重试沿用原键、饮水量、时间和意图，无新增记录或反馈执行。"
+    }
+  ]
+}

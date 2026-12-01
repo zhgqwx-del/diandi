@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "task_id": "DIANDI-002",
+  "covers": [
+    "AC01",
+    "AC02",
+    "AC03"
+  ],
+  "command": [
+    "pnpm",
+    "run",
+    "test:diandi-002"
+  ],
+  "cwd": "/Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-002/agent-service",
+  "started": "2026-11-30T10:23:40.614174+00:00",
+  "finished": "2026-11-30T10:23:51.875329+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "before": {
+    "agent-service": {
+      "available": true,
+      "sha": "771c0b8f1ad329e6b98e504bf87f478ec33b6b9e",
+      "files_sha256": "d4844c439df8fea2c3e23ad0a850e351e7f9e094663266440a442f29b1e0a19e"
+    },
+    "mem-you-service": {
+      "available": true,
+      "sha": "ff0c0b1a9ac4636f33ed78f6ed7a59032098f835",
+      "files_sha256": "b254addc16bfa4b8522bc0ea2ce0025ecdbc8eeae4fe31a22804d4f3d8a89342"
+    }
+  },
+  "after": {
+    "agent-service": {
+      "available": true,
+      "sha": "771c0b8f1ad329e6b98e504bf87f478ec33b6b9e",
+      "files_sha256": "d4844c439df8fea2c3e23ad0a850e351e7f9e094663266440a442f29b1e0a19e"
+    },
+    "mem-you-service": {
+      "available": true,
+      "sha": "ff0c0b1a9ac4636f33ed78f6ed7a59032098f835",
+      "files_sha256": "b254addc16bfa4b8522bc0ea2ce0025ecdbc8eeae4fe31a22804d4f3d8a89342"
+    }
+  },
+  "spec_digest": "63143c0ad452310b80af5fbc3103bd21871bc6d931ca3bca0f1abaa6f6e72573",
+  "stable": true,
+  "output": "$ AGENT_SERVICE_DIANDI_002=1 node scripts/run-required-integration-suite.mjs apps/agent-runner/test/record-assistant-reference.mysql.test.ts\n\n RUN  v4.1.11 /Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-002/agent-service\n\nstderr | apps/agent-runner/test/record-assistant-reference.mysql.test.ts > record assistant reference through real router/Pi/MySQL/Redis > DIANDI-002 AC01 AC02 AC03 three-service drinking record\n{\"schema\":\"agent-service.telemetry.v1\",\"timestampMs\":1796034228822,\"level\":\"warn\",\"component\":\"runner\",\"code\":\"runner.bootstrap.dev_key_seeded\",\"fields\":{}}\n\nstdout | apps/agent-runner/test/record-assistant-reference.mysql.test.ts > record assistant reference through real router/Pi/MySQL/Redis > DIANDI-002 AC01 AC02 AC03 three-service drinking record\n{\"schema\":\"agent-service.telemetry.v1\",\"timestampMs\":1796034228858,\"level\":\"info\",\"component\":\"runner\",\"code\":\"runner.lifecycle.started\",\"fields\":{\"gateEnabledCount\":0,\"gateDisabledCount\":30}}\n\nstdout | apps/agent-runner/test/record-assistant-reference.mysql.test.ts > record assistant reference through real router/Pi/MySQL/Redis > DIANDI-002 AC01 AC02 AC03 three-service drinking record\n{\"schema\":\"agent-service.telemetry.v1\",\"timestampMs\":1796034228886,\"level\":\"info\",\"component\":\"router\",\"code\":\"router.lifecycle.started\",\"fields\":{\"runnerCount\":1,\"gateEnabledCount\":0,\"gateDisabledCount\":18}}\n\nstdout | apps/agent-runner/test/record-assistant-reference.mysql.test.ts > record assistant reference through real router/Pi/MySQL/Redis > DIANDI-002 AC01 AC02 AC03 three-service drinking record\n{\"schema\":\"agent-service.telemetry.v1\",\"timestampMs\":1796034230934,\"level\":\"info\",\"component\":\"router\",\"code\":\"router.lifecycle.draining\",\"fields\":{}}\n\nstdout | apps/agent-runner/test/record-assistant-reference.mysql.test.ts > record assistant reference through real router/Pi/MySQL/Redis > DIANDI-002 AC01 AC02 AC03 three-service drinking record\n{\"schema\":\"agent-service.telemetry.v1\",\"timestampMs\":1796034230935,\"level\":\"info\",\"component\":\"runner\",\"code\":\"runner.lifecycle.draining\",\"fields\":{}}\n\nstdout | apps/agent-runner/test/record-assistant-reference.mysql.test.ts > record assistant reference through real router/Pi/MySQL/Redis > DIANDI-002 AC01 AC02 AC03 three-service drinking record\n{\"AC01\":{\"receipt\":{\"status\":\"committed\",\"operation_id\":\"866e83e2-7f7d-407e-a1a6-a39759381575\",\"action_id\":\"3513c5e8-6877-4bbd-a3db-715f555ed3c1\",\"record_id\":\"23b46f2a-a55a-409d-b9a7-ddb31ffed999\",\"record_version\":1},\"sessions\":0,\"turns\":0,\"exactReadback\":true},\"AC02\":{\"receipt\":{\"status\":\"committed\",\"operation_id\":\"a5edba8e-b983-4d24-a6fe-acfff4b0bb55\",\"action_id\":\"724b0922-ffab-4153-95cd-48736d964963\",\"record_id\":\"de603511-a49f-4829-a5a9-24d6a46223a9\",\"record_version\":1},\"feedback\":{\"status\":\"completed\",\"itemId\":\"item_01a22bfb-770c-7580-9f0d-4ae31a62ef48\",\"text\":\"已记下 300 毫升水。\",\"sessionId\":\"sess_01a22bfb-7619-7107-b538-14b707dff82c\",\"turnId\":\"turn_01a22bfb-769b-75e6-9aba-476a93f02c66\"},\"failedReceipt\":{\"status\":\"committed\",\"operation_id\":\"b6065f3e-9034-4471-b0fb-0b381fad998f\",\"action_id\":\"cd0d6696-48d6-4df4-be82-20b7726ee58d\",\"record_id\":\"f5db2732-2da4-4d8f-8562-72c14e71a006\",\"record_version\":1},\"failedFeedback\":{\"status\":\"failed\",\"sessionId\":\"sess_01a22bfb-793b-7107-a8ef-b0cab205d62f\",\"turnId\":\"turn_01a22bfb-79a8-776a-852a-ada94d39f0be\"},\"turnPosts\":2,\"recovery\":\"first turn response lost; original turn recovered by GET\"},\"AC03\":{\"operationId\":\"a5edba8e-b983-4d24-a6fe-acfff4b0bb55\",\"recordId\":\"de603511-a49f-4829-a5a9-24d6a46223a9\",\"event_id\":\"49876ff4-47e1-4c1a-9c41-7aefc1e3e8fc\",\"stream_id\":\"records-a\",\"stream_seq\":12,\"payloadHash\":\"03c427ae8a58f87d78bd3973715e364a3d1ff0e77f4a7e1a13b9266ef7809bf7\",\"memoryOperation\":\"2a9c9b67-a68c-40ff-9333-77c25146099d\",\"acceptedWasPending\":true,\"applied\":true,\"memoryAppliedAt\":\"2026-11-30T10:23:50.514Z\",\"outboxAppliedAt\":\"2026-11-30T10:23:50.548Z\",\"sourceVersion\":1},\"agent\":{\"savedOnlyModelRequests\":0,\"totalModelRequests\":2,\"finalItemColdRead\":true}}\n\n ✓ apps/agent-runner/test/record-assistant-reference.mysql.test.ts > record assistant reference through real router/Pi/MySQL/Redis > DIANDI-002 AC01 AC02 AC03 three-service drinking record 8931ms\n\n Test Files  1 passed (1)\n      Tests  1 passed (1)\n   Start at  02:23:40\n   Duration  10.98s (transform 1.49s, setup 0ms, import 1.99s, tests 8.93s, environment 0ms)\n\nJSON report written to /Users/zhangguoqiang/ai-workspace/codex-workspace/diandi/work/DIANDI-002/agent-service/.local-run/apps__agent-runner__test__record-assistant-reference.mysql.test.ts.diandi-002.json\nrequired integration proof: apps/agent-runner/test/record-assistant-reference.mysql.test.ts executed 1 passing tests\n"
+}

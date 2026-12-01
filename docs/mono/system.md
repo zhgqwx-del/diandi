@@ -16,6 +16,10 @@
 
 [Agent OpenAPI](../../repos/agent-service/packages/protocol/openapi.json) · [router 入口](../../repos/agent-service/apps/agent-router/src/main.ts) · [runner 入口](../../repos/agent-service/apps/agent-runner/src/main.ts) · [SessionHost](../../repos/agent-service/packages/core/src/session/host.ts) · [记录助手参考集成](../../repos/agent-service/examples/record-assistant/README.md)
 
+## 点滴饮水候选
+
+DIANDI-002 的本机 Chat H5「点滴记录」经可信代理调用 RecordService 的饮水反馈路由。RecordService 以正式回执解锁可选 Agent 执行，并持久关联 operation 和 turn。Outbox 独立把正式条目镜像到 Memory。人工及自动验收所用候选见任务记录。 [DIANDI-002 交接](../../tasks/DIANDI-002/delivery.md)
+
 ## 记忆接入设计
 
 - **业务链**。产品后端提交正式记录并保留业务回执，Outbox 通过可信导入器向 MemoryService 镜像来源。正式保存和精确统计走产品权威数据，提交无需等待记忆派生。

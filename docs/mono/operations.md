@@ -39,6 +39,10 @@ scripts/local-service.sh --external-infra run \
 
 [角色配置与启动](../../work/DIANDI-001/mem-you-service/changes/001-first-slice/record-service-design.md#启动和运行身份) · [AC08 复跑条件](../../work/DIANDI-001/mem-you-service/changes/001-first-slice/test-plan.md#ac08-产品侧验收与-ci)
 
+## DIANDI-002 本机试用和联调
+
+在独立配置和数据库上准备 RecordService 002 兼容迁移、合成账号、本机 FakeVendor 与真实 router/runner。H5 用独立的私有 `--record-config` 配置产品账号。两仓候选相邻时，从 Agent 候选执行 `pnpm run test:diandi-002`，使用专用回环 MySQL、Redis 和 PostgreSQL。该命令覆盖 H5 与真实三服务。 [启用说明](../../work/DIANDI-002/agent-service/docs/operations/chat-h5.md#点滴记录本机合成账号) · [复跑条件](../../tasks/DIANDI-002/plan.md#复跑)
+
 ## 测试入口与数据
 
 | 仓库 | 执行入口 | 范围和前提 |

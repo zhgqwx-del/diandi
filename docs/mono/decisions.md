@@ -17,3 +17,7 @@
 DIANDI-001 将产品 RecordService 放在 `mem-you-service` 仓的独立应用目录里。RecordService 负责用户签名验证、账号本人映射、正式条目、回执和 Outbox。Memory 持有来源镜像，用自己的 importer 和 reader grant 单独判断可写与可见范围。共用 PostgreSQL 实例时，两者各用独立逻辑库和运行角色。产品请求在记忆镜像暂不可用时仍能提交，恢复后投递原事件。
 
 产品和记忆的授权分别取证。新的双服务 CI 用本仓 RecordService 生成数据，原 Memory D1 回归仍可使用 Agent 合成夹具。最终身份提供方接入属于后续发布验证。 [决定来源](../../tasks/DIANDI-001/delivery.md#ac08-独立-recordservice) · [启动和测试](operations.md#recordservice-和-memory-候选入口)
+
+## 2026-11-30 产品侧在正式回执后派发按需反馈
+
+可信编排落在独立 RecordService 应用。饮水默认仅保存，用户明确请求反馈时，编排持久维护原业务操作和 Agent 执行的绑定。H5 只读查回原操作，结果未知时由用户主动精确重试。反馈和记忆各自用独立状态，正式记录以 committed 回执确认。 [确认与实施](../../tasks/DIANDI-002/plan.md#确认记录) · [人工与自动验收](../../tasks/DIANDI-002/verification.json)
