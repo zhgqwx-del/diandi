@@ -1,0 +1,43 @@
+{
+  "archive_sha256": "9e855361194641cdf47a9382e509ef3aa9fe3826eace1ebf3d087be5461f6f89",
+  "distinct_empty_installs": 2,
+  "distinct_database_instances": true,
+  "full_restart": true,
+  "persisted_postgres_mysql_identity": true,
+  "redis_process_replaced_with_aof": true,
+  "isolated_paths": true,
+  "tamperedFileRejected": true,
+  "browserSecondInstall": true,
+  "product": {
+    "h5EntryServed": true,
+    "savedOnly": 2,
+    "idempotentSave": true,
+    "crossAccountH5Status": 404,
+    "authorizedH5History": 2,
+    "exactWeightVersions": [
+      1,
+      2
+    ],
+    "fakeVendorCalls": 3,
+    "savedOnlyVendorCalls": 0,
+    "correctedWeightVersion": 2,
+    "erasedSourceDenied": true,
+    "revokedReaderStatus": 403,
+    "controlAcknowledgements": {
+      "erase": 2,
+      "revoke": 1
+    },
+    "protectedFeedbackTextDeliveredAfterControl": 0,
+    "receiptsStable": true,
+    "afterRestart": {
+      "receiptsStable": true,
+      "oldBodiesDelivered": 0,
+      "readOnlyVendorCalls": 0,
+      "currentWeightVersion": 2,
+      "controlAcknowledgements": {
+        "erase": 2,
+        "revoke": 1
+      }
+    }
+  }
+}

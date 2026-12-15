@@ -1,0 +1,41 @@
+{
+  "checks": [
+    {
+      "id": "AC01",
+      "status": "passed",
+      "actual": "最终归档绑定 Agent 2956d6d 和 Memory 68760ec，校验 24,713 个文件和链接。两个独立解包点均从零初始化 PostgreSQL 17.12、MySQL 8.0.46 和 Redis 8.10.3，数据库身份各不相同。Memory 001–011、RecordService 001–004 与 Agent MySQL 迁移和运行权限完成，实际组件启动。",
+      "evidence": [
+        "evidence/run-d17a75aece19.json"
+      ]
+    },
+    {
+      "id": "AC02",
+      "status": "passed",
+      "actual": "双账号真实 H5 仅保存、重复提交回执和本人授权历史通过，跨账号回执返回 404。真实产品 API 完成体重 v1→v2 和精确回顾。仅保存零厂商调用，两个授权历史和当前体重回顾共三次 FakeVendor 调用。第二份新安装的 Chrome、Vite 和 Playwright 真实 H5 保存通过。",
+      "evidence": [
+        "evidence/run-d17a75aece19.json"
+      ]
+    },
+    {
+      "id": "AC03",
+      "status": "passed",
+      "actual": "删除与撤权后宿主完成 2 个和 1 个清理确认，旧反馈无正文，正式回执保留。全栈停启保留 PostgreSQL/MySQL 实例并重新启动持久 Redis。两条受控原生旧消息零新发送尝试，无关待投消息补投成功。原生当前 v2 可读，v1 返回 409。",
+      "evidence": [
+        "evidence/run-d17a75aece19.json"
+      ]
+    },
+    {
+      "id": "AC04",
+      "status": "passed",
+      "actual": "实际按包内手册使用校验、初始化、前台启动、状态、日志和同状态重启入口。一个篡改手册文件的独立解包副本校验被拒，恢复原字节后通过。所有实际证据匹配最终归档，同一复跑期间宿主无睡眠事件。",
+      "evidence": [
+        "evidence/run-d17a75aece19.json"
+      ]
+    }
+  ],
+  "human_decision": {
+    "status": "approved",
+    "reviewer": "需求方",
+    "note": "2026-12-10（America/Los_Angeles），需求方确认「DIANDI-022 本机体验通过，同意签收」。签收绑定 Agent 2956d6d、Memory 68760ec 及 SHA-256 为 ad767518c94e152adedcd582ecfd077767e88664154a3aaee3c9e3c2bf388c58 的本机交付归档。用户回执见 evidence/human-signoff.json。"
+  }
+}

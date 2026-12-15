@@ -1,0 +1,12 @@
+{
+  "agent-service": {
+    "main": "b4d0a13ca698296906bb457354fa27b81fba99ca",
+    "signed": "2956d6dc16161e474e402ceeda39bf56efceea67",
+    "candidate": "cb4d22528c42f8dbcf95f11e44adeb1e06672fde"
+  },
+  "mem-you-service": {
+    "main": "59b8b9634f4f1ef0f6b240b3e4859f1971ec816a",
+    "signed": "68760ec9b7288a3aead6632a8ca8456531bb8dba",
+    "candidate": "68760ec9b7288a3aead6632a8ca8456531bb8dba"
+  }
+}

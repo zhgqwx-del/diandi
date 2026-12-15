@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "task_id": "DIANDI-023",
+  "covers": [],
+  "command": [],
+  "cwd": "",
+  "started": "2026-12-14T12:48:28.000697+00:00",
+  "finished": "2026-12-14T12:50:18.982646+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "before": {
+    "agent-service": {
+      "available": true,
+      "sha": "7c41b813826b36c12e72e130bbac9a6449ebbb73",
+      "files_sha256": "d0306e7a66c39ee7c110b7c7d6fcefa2e3d7463cf93e4924a499f792281529f3"
+    },
+    "mem-you-service": {
+      "available": true,
+      "sha": "68760ec9b7288a3aead6632a8ca8456531bb8dba",
+      "files_sha256": "f60a40205dd9c6f8da47c7e2656eb7faf4a985325b6cb4349f29ef1879c33c4f"
+    }
+  },
+  "after": {
+    "agent-service": {
+      "available": true,
+      "sha": "7c41b813826b36c12e72e130bbac9a6449ebbb73",
+      "files_sha256": "d0306e7a66c39ee7c110b7c7d6fcefa2e3d7463cf93e4924a499f792281529f3"
+    },
+    "mem-you-service": {
+      "available": true,
+      "sha": "68760ec9b7288a3aead6632a8ca8456531bb8dba",
+      "files_sha256": "f60a40205dd9c6f8da47c7e2656eb7faf4a985325b6cb4349f29ef1879c33c4f"
+    }
+  },
+  "spec_digest": "06e9ae0da0c7a66515f335a43d0a9166f4064b9351634dcd2fbad1169ad4eea6",
+  "stable": true,
+  "output": "",
+  "publication": {
+    "original_sha256": "1bac2990498c8189ab0e8f715144610f2a077ca56110262c6f9771ab68cf6de5",
+    "omitted_fields": [
+      "command",
+      "cwd",
+      "output"
+    ],
+    "note": "发布副本保留原运行判定与版本绑定。原始命令、目录和进程输出由签收工作区留存。"
+  }
+}

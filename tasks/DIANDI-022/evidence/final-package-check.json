@@ -1,0 +1,19 @@
+{
+  "archive_sha256": "ad767518c94e152adedcd582ecfd077767e88664154a3aaee3c9e3c2bf388c58",
+  "archive_bytes": 73578885,
+  "manifest_files": 24713,
+  "host_elapsed_seconds": 66.25,
+  "host_sleep_events": 0,
+  "checked_closed_ports": 20,
+  "redis_aof_reopened": true,
+  "native": {
+    "fullRelayRestart": true,
+    "oldTargetedMessages": 2,
+    "oldTargetedUpsertAttemptsAfterRestart": 0,
+    "unrelatedPendingDelivered": 1,
+    "acknowledgedControlsPreserved": 2,
+    "correctedVersion": 2,
+    "staleVersionStatus": 409
+  },
+  "receipt": "run-d17a75aece19.json"
+}

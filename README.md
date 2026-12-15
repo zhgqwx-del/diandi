@@ -4,6 +4,8 @@
 
 从 [系统关系](docs/mono/system.md) 了解已接入项目，从 [联调与发布](docs/mono/operations.md) 核对环境、数据、命令和访问范围。mono.json 是项目清单，repos/ 中是已接入的独立检出。Python 工具需要 Python 3.9 或以上版本以及 Git。
 
+本机首版的签收、两仓合入版本和运行手册见 [首版交付与验收](docs/mono/planning/local-first-release.md)。
+
 ## 仓库接入
 
 在工作区根目录运行 `python3 -B scripts/mono.py repos`，可查看两仓的固定基线、检出路径和命令入口。[联调手册](docs/mono/operations.md)记录本地基线来源、运行条件及测试入口。根 Git 用于跟踪协作资料和任务记录，`repos/` 与 `work/` 下各项目拥有自己的 Git 历史。

@@ -1,0 +1,27 @@
+{
+  "checks": [
+    {
+      "id": "AC01",
+      "status": "passed",
+      "actual": "从 Agent cb4d225、Memory 68760ec 离线构建，归档校验覆盖 24,717 个文件和链接。两次独立空库安装均启动 PostgreSQL 17.12、MySQL 8.0.46 和 Redis 8.10.3，完成 Agent MySQL 初始化、Memory 001–011 与 RecordService 001–004，且数据库实例身份独立。",
+      "evidence": ["evidence/run-504cfd887106.json"]
+    },
+    {
+      "id": "AC02",
+      "status": "passed",
+      "actual": "两次仅保存及重复回执通过，零 FakeVendor 调用；两条授权历史和体重更正后回顾共三次 FakeVendor 调用。跨账号 404，当前体重版本为 2。第二套新安装用 Chrome、Vite 和 Playwright 实际提交 H5，HTTP 200，页面错误为 0。",
+      "evidence": ["evidence/run-504cfd887106.json"]
+    },
+    {
+      "id": "AC03",
+      "status": "passed",
+      "actual": "删除、撤权与更正经实际接口执行，撤权 reader 403。全栈重启后确认两条受控旧消息零新增发送尝试，失效正文零交付，无关待投消息一条正常送达，两条原生控制确认保留。回执可读，当前版本 2，旧版本 409。",
+      "evidence": ["evidence/run-504cfd887106.json"]
+    }
+  ],
+  "human_decision": {
+    "status": "not_requested",
+    "reviewer": "",
+    "note": "需求方于 2026-12-14 确认锁定候选在本机通过完整验收后走 PR 合入，Memory 继续满足 GitHub AC08。人工签收继续关联 DIANDI-022 原交付包。"
+  }
+}
