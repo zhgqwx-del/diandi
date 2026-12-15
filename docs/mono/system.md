@@ -7,8 +7,11 @@
 | 产品后端 / RecordService | 可信用户映射、正式条目、业务回执与 Outbox | 独立产品入口在 `mem-you-service` 的任务工作树中，以本地签名发行器验证。最终产品身份提供方待接入 |
 | `agent-service` | 通用 Agent Harness。router 承接 HTTP/SSE，runner 与 `SessionHost` 执行会话、模型和工具，保存执行结果 | 通用运行时与记录助手参考集成已有实现。点滴 MemoryAdapter、宿主证据依赖及清理接入仍待实现 |
 | `mem-you-service` | 来源镜像、可追溯记忆、授权召回和取证、来源更正与失效 | 现行合同为 V1.2 修订 2。任务候选已实现来源写入、操作回执、有序导入和最小取证。宿主原生历史与受控记忆消费按 D2、D3 推进 |
+| `record_client` | 点滴客户端产品方案与 iOS 交互设计 | 当前基线包含方案文档。首个 SwiftUI 技术试跑计划通过 `mem-you-service` 中的产品 RecordService API 联调饮水和体重 |
 
 [Agent 基线进度](../../repos/agent-service/docs/PROGRESS.md) · [RecordService 与 Memory 候选入口](operations.md#recordservice-和-memory-候选入口) · [DIANDI-001 交接](../../tasks/DIANDI-001/delivery.md) · [仓库清单与基线](projects.md)
+
+客户端方案依赖产品 API 提供的身份、记录、回执和反馈。Agent 和 Memory 由产品后端按授权调用。iOS 实现与真机联调待开展。 [客户端产品方案](../../repos/record_client/docs/product-plan.md) · [iOS 交互方案](../../repos/record_client/docs/ios-interaction.md)
 
 ## 已有调用入口
 
@@ -29,4 +32,4 @@ DIANDI-002 的本机 Chat H5「点滴记录」经可信代理调用 RecordServic
 
 [记忆服务边界](../../repos/mem-you-service/docs/spec-v1/00-boundaries-and-invariants.md) · [现行 Memory API](../../repos/mem-you-service/docs/spec-v1/02-api-contract.md) · [宿主接入与恢复时序](../../repos/mem-you-service/docs/spec-v1/03-agent-sequences-and-recovery.md) · [宿主验收与交付顺序](../../repos/mem-you-service/docs/spec-v1/04-evaluation-and-acceptance.md)
 
-协作负责人和项目负责人待登记。跨仓需求从 [协作流程](workflow.md) 进入，仓内实现和验收沿用 [各仓 STDD](stdd-sdd.md)。
+协作负责人和项目负责人待登记。跨仓需求从 [协作流程](workflow.md) 进入，仓内实现和验收遵循 [各仓规范](stdd-sdd.md)。

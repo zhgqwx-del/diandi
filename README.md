@@ -1,6 +1,6 @@
 # diandi
 
-点滴记录 Agent 的 Git 协作空间，接入 Agent Harness 和独立记忆服务。
+点滴记录 Agent 的 Git 协作空间，接入 Agent Harness、独立记忆服务和点滴客户端。
 
 从 [系统关系](docs/mono/system.md) 了解已接入项目，从 [联调与发布](docs/mono/operations.md) 核对环境、数据、命令和访问范围。mono.json 是项目清单，repos/ 中是已接入的独立检出。Python 工具需要 Python 3.9 或以上版本以及 Git。
 
@@ -8,7 +8,7 @@
 
 ## 仓库接入
 
-在工作区根目录运行 `python3 -B scripts/mono.py repos`，可查看两仓的固定基线、检出路径和命令入口。[联调手册](docs/mono/operations.md)记录本地基线来源、运行条件及测试入口。根 Git 用于跟踪协作资料和任务记录，`repos/` 与 `work/` 下各项目拥有自己的 Git 历史。
+在工作区根目录运行 `python3 -B scripts/mono.py repos`，可查看各仓的固定基线、检出路径和命令入口。[联调手册](docs/mono/operations.md)记录本地基线来源、运行条件及测试入口。根 Git 用于跟踪协作资料和任务记录，`repos/` 与 `work/` 下各项目拥有自己的 Git 历史。
 
 重新获取协调仓后，在根目录执行 `python3 -B scripts/mono.py bootstrap`，按 `mono.json` 中的 `base_sha` 恢复尚未检出的业务仓。可在 `bootstrap` 后指定仓库名。已有检出用 Git 核对 HEAD 和工作区状态。运行 `python3 -B scripts/mono.py version` 查看脚手架版本和升级历史。
 

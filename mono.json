@@ -30,6 +30,18 @@
       },
       "base_sha": "496dac7183f15ab4858b1a94db091dafd27868d1",
       "path": "repos/mem-you-service"
+    },
+    {
+      "name": "record_client",
+      "source": "https://github.com/zhgqwx-del/record_client.git",
+      "mode": "clone",
+      "role": "点滴客户端（设计阶段），维护产品方案和 iOS 交互设计",
+      "owner": "待分配",
+      "ref": "4ea173355a1ce4135113c5c7070f3ca6191ee722",
+      "commands": {},
+      "target_branch": "main",
+      "base_sha": "4ea173355a1ce4135113c5c7070f3ca6191ee722",
+      "path": "repos/record_client"
     }
   ],
   "relationships": [
@@ -42,15 +54,21 @@
       "from": "mem-you-service",
       "to": "agent-service",
       "description": "目标设计通过 changes/consumer ACK 驱动宿主清理，并通过注册的 History Adapter 处理宿主来源控制；B 切片再增加有界取证。两个实现均待接入。"
+    },
+    {
+      "from": "record_client",
+      "to": "mem-you-service",
+      "description": "iOS 技术试跑计划通过该仓的产品 RecordService API 联调饮水和体重。客户端基线为产品与交互方案，接口接入待实现。"
     }
   ],
   "context": [
-    "产品后端负责可信身份、正式记录、精确统计与业务回执。产品后端/RecordService 未在本空间登记仓库。",
-    "运行时合同见 [Agent OpenAPI](../../repos/agent-service/packages/protocol/openapi.json)。记忆合同见 [MemoryService V1.2 修订2](../../repos/mem-you-service/docs/spec-v1/README.md)。"
+    "产品后端负责可信身份、正式记录、精确统计与业务回执。RecordService 候选位于 mem-you-service 的任务工作树。",
+    "运行时合同见 [Agent OpenAPI](../../repos/agent-service/packages/protocol/openapi.json)。记忆合同见 [MemoryService V1.2 修订2](../../repos/mem-you-service/docs/spec-v1/README.md)。",
+    "点滴客户端方案见 [产品计划](../../repos/record_client/docs/product-plan.md) 和 [iOS 交互方案](../../repos/record_client/docs/ios-interaction.md)。"
   ],
   "operations": {
     "environment": "Agent Harness 使用 Node.js 24、pnpm 12.5.1、MySQL 8、经验证的 Redis 和独立持久目录。记忆服务仍在设计阶段。",
-    "baseline": "2026-11-24 核对两个原仓的本地 main 及缓存的 origin/main。独立检出锁定对应的本地 HEAD，未向远端刷新。",
+    "baseline": "2026-11-24 从 Agent 和 Memory 原仓的本地 main 固定快照。2026-12-15 从 record_client 本地 main 追加固定快照，登记提交已在 GitHub 核实。",
     "fixtures": "本地测试使用合成数据和确定性 fixture。",
     "startup": "登记环境在其原 checkout 执行 pnpm experience:up。新独立环境完成仓内 schema/metadata、权限和角色配置后，使用 scripts/local-service.sh --external-infra run。双仓联调待记忆服务和 Host 接入实现。",
     "logs": "新独立 Agent 实例用前台日志和两个角色的 /readyz。已登记实例根据原 checkout 的本机 OWNER 与 .local-run 状态核对。",

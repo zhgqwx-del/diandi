@@ -10,12 +10,14 @@ Mono 根目录管理系统关系、跨仓契约、需求工作树、联合验收
 
 ## 当前已接入的 STDD
 
-两个业务仓都使用 STDD v1.5.0。下表指向固定基线中的入口。实际执行用对应任务工作树中的同一路径。
+下表列出使用 STDD v1.5.0 的项目及固定基线中的入口。实际执行用对应任务工作树中的同一路径。
 
 | 项目 | 项目入口 | Git 流程 | 变更脚手架 |
 | --- | --- | --- | --- |
 | agent-service | [项目入口](../../repos/agent-service/docs/stdd/project.md) | [Git 约定](../../repos/agent-service/docs/stdd/git-workflow.md) | [new_change.py](../../repos/agent-service/scripts/new_change.py) |
 | mem-you-service | [项目入口](../../repos/mem-you-service/docs/stdd/project.md) | [Git 约定](../../repos/mem-you-service/docs/stdd/git-workflow.md) | [new_change.py](../../repos/mem-you-service/scripts/new_change.py) |
+
+`record_client` 当前维护产品方案和 iOS 交互设计，基线暂无 STDD 配置。 [客户端产品方案](../../repos/record_client/docs/product-plan.md)
 
 ## 日常 feature
 
