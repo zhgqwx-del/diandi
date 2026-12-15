@@ -1,0 +1,39 @@
+{
+  "version": 2,
+  "task_id": "AGENT-CI-002",
+  "covers": [
+    "AC01"
+  ],
+  "command": [],
+  "cwd": "",
+  "started": "2026-12-15T01:56:48.343143+00:00",
+  "finished": "2026-12-15T01:57:08.408871+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "before": {
+    "agent-service": {
+      "available": true,
+      "sha": "49e6fe968b64bb2f5de162d0171b14fc14ad94e4",
+      "files_sha256": "299d9909aa809f371cac1fbf303108a5df2b4aebea082f23665ddb5f154fdd38"
+    }
+  },
+  "after": {
+    "agent-service": {
+      "available": true,
+      "sha": "49e6fe968b64bb2f5de162d0171b14fc14ad94e4",
+      "files_sha256": "299d9909aa809f371cac1fbf303108a5df2b4aebea082f23665ddb5f154fdd38"
+    }
+  },
+  "spec_digest": "3bcdfa12f2bbfe425d2fb9a25d784996ebd4842aa0e60211f918f1b6fc59102b",
+  "stable": true,
+  "output": "",
+  "publication": {
+    "original_sha256": "1c9c998b32696824bf8dd705c72e3ee52934a8466bb7860aa6081e79b84f88d3",
+    "omitted_fields": [
+      "command",
+      "cwd",
+      "output"
+    ],
+    "note": "发布副本保留原运行判定与版本绑定。原始命令、目录和进程输出由签收工作区留存。"
+  }
+}

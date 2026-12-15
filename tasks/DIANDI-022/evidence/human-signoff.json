@@ -1,0 +1,42 @@
+{
+  "status": "approved",
+  "reviewer": "需求方",
+  "date": "2026-12-10",
+  "timezone": "America/Los_Angeles",
+  "confirmation": "DIANDI-022 本机体验通过，同意签收。",
+  "scope": "DIANDI-022 本机首版归档",
+  "archive_sha256": "ad767518c94e152adedcd582ecfd077767e88664154a3aaee3c9e3c2bf388c58",
+  "projects": {
+    "agent-service": "2956d6dc16161e474e402ceeda39bf56efceea67",
+    "mem-you-service": "68760ec9b7288a3aead6632a8ca8456531bb8dba"
+  },
+  "user_reported_checks": {
+    "verify-product": {
+      "savedOnly": 2,
+      "idempotentSave": true,
+      "authorizedH5History": 2,
+      "crossAccountH5Status": 404,
+      "correctedWeightVersion": 2,
+      "protectedFeedbackTextDeliveredAfterControl": 0
+    },
+    "verify-native after": {
+      "fullRelayRestart": true,
+      "oldTargetedMessages": 2,
+      "oldTargetedUpsertAttemptsAfterRestart": 0,
+      "unrelatedPendingDelivered": 1,
+      "acknowledgedControlsPreserved": 2,
+      "correctedVersion": 2,
+      "staleVersionStatus": 409
+    },
+    "verify-product --after-restart": {
+      "receiptsStable": true,
+      "oldBodiesDelivered": 0,
+      "readOnlyVendorCalls": 0,
+      "currentWeightVersion": 2,
+      "controlAcknowledgements": {
+        "erase": 3,
+        "revoke": 1
+      }
+    }
+  }
+}

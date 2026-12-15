@@ -1,0 +1,28 @@
+{
+  "id": "DIANDI-023",
+  "title": "首版双仓主线整合与复验",
+  "owner": "点滴需求方",
+  "projects": [
+    "agent-service",
+    "mem-you-service"
+  ],
+  "goal": "整合 Agent 远端 main 与 DIANDI-022 签收代码，用整合候选与 Memory 签收候选本机复验后，经各仓 PR 及 CI 合入 main。",
+  "contract": "保留 DIANDI-022 的归档与人工回执。在独立工作树绑定两仓候选，以本机 FakeVendor、合成身份和新的 PostgreSQL、MySQL、Redis 实例执行复验。远端 PR 和 CI 记录绑定实际通过的两仓 SHA。",
+  "acceptance": [
+    {
+      "id": "AC01",
+      "check": "从整合后的 Agent 和签收 Memory 提交离线构建归档，在空目录初始化、迁移和启动两套独立的 PostgreSQL、MySQL、Redis。",
+      "expected": "归档清单绑定两仓 SHA；两套部署的数据库身份独立，仓内迁移和启动成功。"
+    },
+    {
+      "id": "AC02",
+      "check": "通过实际 H5 和产品 API 验证仅保存、授权回顾、回执、体重更正和精确取证，再用 Chrome、Vite、Playwright 验证独立部署的 H5。",
+      "expected": "幂等回执有效；仅保存零模型请求；授权回顾使用正确记录；跨账号不可读；只有当前版本可取证。"
+    },
+    {
+      "id": "AC03",
+      "check": "实际应用删除、撤权和更正，构造旧消息待投并完全停止和重启整套服务。",
+      "expected": "已确认控制保留，失效正文零交付，受控旧消息零补投，一条无关待投消息正确补投，原生旧版本返回 409。"
+    }
+  ]
+}

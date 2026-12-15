@@ -1,0 +1,35 @@
+diff --git a/docs/mono/decisions.md b/docs/mono/decisions.md
+index fd510c6..b7e1e85 100644
+--- a/docs/mono/decisions.md
++++ b/docs/mono/decisions.md
+@@ -23,0 +24,8 @@ DIANDI-001 将产品 RecordService 放在 `mem-you-service` 仓的独立应用
++
++## 2026-12-09 历史反馈保留结果引用
++
++本人饮水历史只能经有效 reader grant 和当前证据包进入模型。RecordService 持久保存反馈结果引用，正文由 Agent 验证后交付。正式保存和 Outbox 在历史校验不可用时继续独立处理。本机首段的清理工作以该责任边界接手。 [DIANDI-003 交接](../../tasks/DIANDI-003/delivery.md)
++
++## 2026-12-09 持久副本清理后确认消费
++
++本机饮水记忆删除和撤权先登记独立控制日志，再应用数据库门禁。已登记宿主使用独立清理凭据，以持久事务清理受影响的正文，并依连续水位确认实际清理。恢复旧备份需要再次核对最新控制日志及宿主的持久清理状态。 [DIANDI-004 交接](../../tasks/DIANDI-004/delivery.md)
+diff --git a/docs/mono/operations.md b/docs/mono/operations.md
+index 0bf597e..494cc7b 100644
+--- a/docs/mono/operations.md
++++ b/docs/mono/operations.md
+@@ -45,0 +46,8 @@ scripts/local-service.sh --external-infra run \
++## DIANDI-003 本机历史反馈
++
++在两仓相邻的任务工作树沿用同样的隔离数据库，从 Agent 工作树执行 `pnpm run test:diandi-003`。夹具配置合成账号与 FakeVendor，验证真实入模、账号隔离、失效阻断及离线补投。 [候选与复跑](../../tasks/DIANDI-003/delivery.md)
++
++## DIANDI-004 本机删除和撤权
++
++从两仓相邻的 Agent 工作树执行 `pnpm run test:diandi-004`。隔离 Memory 的数据库迁移与独立控制日志目录一同保留。测试在合成数据上验证停机、重启、持久清理与消费确认。 [候选与复跑](../../tasks/DIANDI-004/delivery.md)
++
+diff --git a/docs/mono/system.md b/docs/mono/system.md
+index 90f6a78..8a34b61 100644
+--- a/docs/mono/system.md
++++ b/docs/mono/system.md
+@@ -22,0 +23,4 @@ DIANDI-002 的本机 Chat H5「点滴记录」经可信代理调用 RecordServic
++DIANDI-003 的两仓本地提交在此基础上增加本人授权的饮水历史。可信配置把产品主体、Agent 会话和 Memory reader 绑定。Memory 返回带来源版本的最近饮水证据，宿主在真实模型派发及回读前复核。历史反馈在隔离环境经受保护的查询交付。 [DIANDI-003 本地交接](../../tasks/DIANDI-003/delivery.md)
++
++DIANDI-004 实现预登记本机饮水会话的删除、撤权和持久副本清理。Memory 使用独立控制日志恢复失效门禁。Agent 清理正文后才确认消费，旧 reader 撤销后仍可通过独立凭据完成清理。 [DIANDI-004 本地交接](../../tasks/DIANDI-004/delivery.md)
++

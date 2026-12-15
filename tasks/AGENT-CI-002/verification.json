@@ -1,0 +1,15 @@
+{
+  "checks": [
+    {
+      "id": "AC01",
+      "status": "passed",
+      "actual": "同步 Agent main@d4a5671 后，锁定 4f309d7。密钥扫描、OpenAPI 产物一致性、类型检查、CI 证据合同 475 项及 OpenAPI 契约 15 项通过。定向测试确认完整 CI 仅有 workflow_dispatch，草稿和普通 PR 快检是单个无数据库或镜像依赖的只读作业。完整 CI 作业定义逐字节一致。",
+      "evidence": ["evidence/run-2afbd5f7cc80.json"]
+    }
+  ],
+  "human_decision": {
+    "status": "not_requested",
+    "reviewer": "",
+    "note": "需求方于 2026-12-14 确认 Agent 日常在本机验收后走 PR 合入，完整 GitHub CI 按需运行。"
+  }
+}
